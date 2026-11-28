@@ -16,16 +16,11 @@ slides:
     texto: Inaugurado em 2022 no centro do campus, ao lado da Pinacoteca.
     imagem: /images/noticias/Idata1.webp
     link: /historico/
-  - rotulo: Pesquisa
-    titulo: IA aplicada ao campo, aos animais e à saúde
-    texto: Seis áreas de pesquisa com líderes de vários departamentos.
-    imagem: ''
-    link: /coordenacao/
 areasTitulo: Seis áreas, uma base de dados comum
 areasTexto: Cada área tem líderes do IDATA e de departamentos associados da UFV.
 sobreTitulo: Dados de genômica, clima, solo e imagens, analisados no mesmo lugar
-sobreImagem: ''
-sobreImagem2: ''
+sobreImagem: /images/noticias/Idata1.webp
+sobreImagem2: /images/noticias/conversa.jpeg
 ctaTitulo: Tem um projeto com muitos dados?
 ctaTexto: Escreva para idata@ufv.br ou ligue (31) 3612-2314. O prédio fica na Av. P.H. Rolfs, ao lado da agência do Banco do Brasil.
 ---
