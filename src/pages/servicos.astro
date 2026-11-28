@@ -1,24 +1,23 @@
 ---
 import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
-const servicos = [
-  { t: 'Análise de dados e metadados', d: 'Apoio a projetos que precisam organizar, analisar e interpretar grandes volumes de dados.' },
-  { t: 'Inteligência artificial e computacional', d: 'Estudos com aprendizado de máquina, visão computacional e modelos preditivos.' },
-  { t: 'Infraestrutura computacional', d: 'Acesso a recursos de processamento em parceria com o Cluster UFV e a DTI.' },
-  { t: 'Capacitação', d: 'Cursos, eventos e formação de recursos humanos em inteligência computacional.' },
-];
+import { getEntry, render } from 'astro:content';
+const p = (await getEntry('paginas', 'servicos'))!;
+const d = p.data as any;
+const { Content } = await render(p);
+const servicos: { titulo: string; descricao: string }[] = d.servicos ?? [];
 ---
-<Base title="Serviços Oferecidos">
-  <PageHero title="Serviços Oferecidos" eyebrow="Serviços" trail={[{ label: "Serviços" }]}
-    lead="Pesquisa e serviços de abrangência multiusuária e multidisciplinar." />
+<Base title={d.title}>
+  <PageHero title={d.title} eyebrow="Serviços" trail={[{ label: 'Serviços' }]} lead={d.lead} />
   <section class="section">
     <div class="wrap">
-      <p class="note">Rascunho do protótipo: os títulos abaixo seguem a descrição do Instituto. Substitua pela lista oficial de serviços.</p>
+      {d.aviso && <p class="note">{d.aviso}</p>}
+      <div class="prose intro"><Content /></div>
       <div class="grid grid-2">
         {servicos.map((s) => (
           <article class="svc card">
             <span class="num" aria-hidden="true"></span>
-            <div><h3>{s.t}</h3><p>{s.d}</p></div>
+            <div><h3>{s.titulo}</h3><p>{s.descricao}</p></div>
           </article>
         ))}
       </div>
@@ -27,6 +26,7 @@ const servicos = [
 </Base>
 <style>
   .note { font: 500 .82rem/1.4 var(--font-mono); color: var(--muted); background: var(--mint); padding: .7rem 1rem; border-radius: 10px; margin-bottom: 1.5rem; }
+  .intro:not(:empty) { margin-bottom: 1.5rem; }
   .svc { padding: 1.4rem; display: flex; gap: 1.1rem; align-items: start; box-shadow: none; }
   .svc p { color: var(--muted); margin-top: .35rem; }
   .num { flex: none; width: 12px; height: 12px; margin-top: .45rem; border-radius: 3px; background: var(--lime); transform: rotate(45deg); }

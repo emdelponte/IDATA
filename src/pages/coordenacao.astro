@@ -3,20 +3,24 @@ import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
 import Placeholder from '../components/Placeholder.astro';
 import areas from '../data/areas.json';
+import { getEntry, render } from 'astro:content';
+const p = (await getEntry('paginas', 'coordenacao'))!;
+const d = p.data as any;
+const { Content } = await render(p);
+const ex: string[] = d.exDiretores ?? [];
 ---
-<Base title="Coordenação">
+<Base title={d.title}>
   <PageHero title="Coordenação" eyebrow="O IDATA" trail={[{ label: "O IDATA", href: "/o-idata/" }, { label: "Coordenação" }]} />
   <section class="section">
     <div class="wrap">
       <article class="director card">
-        <Placeholder label="Retrato do diretor · 1:1" ratio="1 / 1" />
+        <Placeholder label="Retrato do diretor · 1:1" ratio="1 / 1" src={d.diretorFoto || undefined} alt={d.diretorNome} />
         <div class="prose">
-          <p class="eyebrow">Diretor</p>
-          <h2>Kaio Olimpio das Graças Dias</h2>
-          <p class="contact">kaio.o.dias@ufv.br · (31) 3612-5003</p>
-          <p>Graduado em Agronomia pela Universidade Federal de Lavras (2010), com mestrado (2013) e doutorado (2016) em Genética e Melhoramento de Plantas pela mesma instituição. Fez pós-doutorado (2017–2021) em Genética Estatística na ESALQ/USP e, em 2018, foi pesquisador visitante na Biostatistics Unit da University of Hohenheim, na Alemanha. É professor adjunto da UFV.</p>
-          <p>Atua em genética quantitativa, genética estatística, genética de poliploides, interação genótipos × ambientes, modelos lineares mistos e inferência bayesiana, com aplicações no melhoramento de plantas. Coordenou o desenvolvimento dos pacotes ProbBreed e GenComp.</p>
-          <a class="link-arrow" href="https://lab-qgsl-ufv.vercel.app/">Site do laboratório</a>
+          <p class="eyebrow">{d.diretorCargo}</p>
+          <h2>{d.diretorNome}</h2>
+          <p class="contact">{[d.diretorEmail, d.diretorTelefone].filter(Boolean).join(' · ')}</p>
+          <Content />
+          {d.diretorSite && <a class="link-arrow" href={d.diretorSite}>Site do laboratório</a>}
         </div>
       </article>
 
@@ -32,7 +36,7 @@ import areas from '../data/areas.json';
         </table>
       </div>
 
-      <p class="exdir"><span class="eyebrow">Histórico de diretores</span> Leonardo Bhering (2024–2026)</p>
+      {ex.length > 0 && <p class="exdir"><span class="eyebrow">Histórico de diretores</span> {ex.join(' · ')}</p>}
     </div>
   </section>
 </Base>

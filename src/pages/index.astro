@@ -2,7 +2,7 @@
 import Base from '../layouts/Base.astro';
 import Placeholder from '../components/Placeholder.astro';
 import NewsCard from '../components/NewsCard.astro';
-import { getCollection } from 'astro:content';
+import { getCollection, getEntry, render } from 'astro:content';
 import areas from '../data/areas.json';
 import labs from '../data/laboratorios.json';
 import equipe from '../data/equipe.json';
@@ -11,11 +11,12 @@ const noticias = (await getCollection('noticias', ({ data }) => !data.draft))
   .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf())
   .slice(0, 4);
 
-const slides = [
-  { kicker: 'Evento', title: '3ª Semana de Inteligência Artificial', text: 'Público de 8 países e mostra científica no prédio do IDATA.', label: 'Foto de destaque 1 · 16:10', href: noticias[0] ? `/noticias/${noticias[0].id}/` : '/noticias/' },
-  { kicker: 'Infraestrutura', title: 'Um prédio dedicado a dados', text: 'Inaugurado em 2022 no centro do campus, ao lado da Pinacoteca.', label: 'Foto do prédio do IDATA · 16:10', href: '/historico/' },
-  { kicker: 'Pesquisa', title: 'IA aplicada ao campo, aos animais e à saúde', text: 'Seis áreas de pesquisa com líderes de vários departamentos.', label: 'Foto de laboratório · 16:10', href: '/coordenacao/' },
-];
+const inicioEntry = (await getEntry('paginas', 'inicio'))!;
+const h = inicioEntry.data as any;
+const { Content: Sobre } = await render(inicioEntry);
+const mv = (await getEntry('paginas', 'missao'))!.data as any;
+const fotos = ['Foto de destaque 1 · 16:10', 'Foto de destaque 2 · 16:10', 'Foto de destaque 3 · 16:10'];
+const slides = (h.slides ?? []).map((s: any, i: number) => ({ kicker: s.rotulo, title: s.titulo, text: s.texto, imagem: s.imagem, label: fotos[i] ?? 'Foto de destaque · 16:10', href: s.link || '/noticias/' }));
 
 const icons: Record<string, string> = {
   folha: '<path d="M5 19c8 0 14-6 14-14-8 0-14 6-14 14Z"/><path d="M5 19 14 10"/>',
@@ -31,9 +32,9 @@ const icons: Record<string, string> = {
     <canvas class="hero-net" aria-hidden="true"></canvas>
     <div class="wrap hero-grid">
       <div class="hero-copy">
-        <p class="eyebrow">Universidade Federal de Viçosa · desde 2022</p>
-        <h1>Dados que viram <span class="hl">conhecimento</span>, processos e produtos.</h1>
-        <p class="lead">O IDATA reúne pesquisa e serviços em análise de dados e metadados, inteligência artificial e inteligência computacional, com abrangência multiusuária e multidisciplinar.</p>
+        <p class="eyebrow">{h.heroEyebrow}</p>
+        <h1>{h.heroAntes} <span class="hl">{h.heroDestaque}</span>{h.heroDepois}</h1>
+        <p class="lead">{h.heroTexto}</p>
         <div class="hero-ctas">
           <a class="btn" href="/o-idata/">Conheça o IDATA</a>
           <a class="btn ghost" href="/servicos/">Serviços oferecidos</a>
@@ -42,9 +43,9 @@ const icons: Record<string, string> = {
 
       <div class="carousel" aria-roledescription="carrossel" aria-label="Destaques">
         <div class="slides">
-          {slides.map((s, i) => (
+          {slides.map((s: any, i: number) => (
             <a class={`slide ${i === 0 ? 'is-active' : ''}`} href={s.href} aria-hidden={i === 0 ? 'false' : 'true'} tabindex={i === 0 ? 0 : -1}>
-              <Placeholder label={s.label} ratio="16 / 10" />
+              <Placeholder label={s.label} ratio="16 / 10" src={s.imagem || undefined} alt={s.title} />
               <div class="slide-cap">
                 <span class="eyebrow">{s.kicker}</span>
                 <strong>{s.title}</strong>
@@ -55,7 +56,7 @@ const icons: Record<string, string> = {
         </div>
         <div class="carousel-ui">
           <div class="dots" role="tablist">
-            {slides.map((s, i) => <button type="button" class={`dot ${i === 0 ? 'is-active' : ''}`} aria-label={`Destaque ${i + 1}: ${s.title}`}></button>)}
+            {slides.map((s: any, i: number) => <button type="button" class={`dot ${i === 0 ? 'is-active' : ''}`} aria-label={`Destaque ${i + 1}: ${s.title}`}></button>)}
           </div>
           <div class="arrows">
             <button type="button" class="prev" aria-label="Destaque anterior"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m15 18-6-6 6-6"/></svg></button>
@@ -97,8 +98,8 @@ const icons: Record<string, string> = {
       <div class="section-head">
         <div>
           <p class="eyebrow">Pesquisa</p>
-          <h2>Seis áreas, uma base de dados comum</h2>
-          <p class="lead">Cada área tem líderes do IDATA e de departamentos associados da UFV.</p>
+          <h2>{h.areasTitulo}</h2>
+          <p class="lead">{h.areasTexto}</p>
         </div>
         <a class="link-arrow" href="/coordenacao/">Ver coordenação</a>
       </div>
@@ -117,17 +118,16 @@ const icons: Record<string, string> = {
   <section class="section">
     <div class="wrap split">
       <div class="about-media">
-        <Placeholder label="Foto da fachada do IDATA · 4:3" ratio="4 / 3" />
-        <Placeholder label="Foto de equipe · 1:1" ratio="1 / 1" class="about-inset" />
+        <Placeholder label="Foto da fachada do IDATA · 4:3" ratio="4 / 3" src={h.sobreImagem || undefined} />
+        <Placeholder label="Foto de equipe · 1:1" ratio="1 / 1" class="about-inset" src={h.sobreImagem2 || undefined} />
       </div>
       <div class="prose">
         <p class="eyebrow">O Instituto</p>
-        <h2>Dados de genômica, clima, solo e imagens, analisados no mesmo lugar</h2>
-        <p>O volume de dados disponíveis cresce a cada ano: bancos históricos, informações genômicas, dados climáticos e de solo, imagens e espectros. O IDATA avança no processamento desses dados, na inteligência computacional e no aprendizado de máquina para apoiar decisões e otimizar recursos.</p>
-        <p>O Instituto tem abrangência nacional, desenvolve produtos tecnológicos, divulga conhecimento científico e capacita pessoas em inteligência computacional, com atenção especial à agricultura.</p>
+        <h2>{h.sobreTitulo}</h2>
+        <Sobre />
         <div class="mv">
-          <div><span class="eyebrow">Missão</span><p>Gestão e análise de dados e metadados, transformando-os em conhecimento, processos e produtos.</p></div>
-          <div><span class="eyebrow">Visão</span><p>Ser referência global na gestão e análise de dados e metadados, integrando competências para promover desenvolvimento técnico-científico e social.</p></div>
+          <div><span class="eyebrow">Missão</span><p>{mv.missao}</p></div>
+          <div><span class="eyebrow">Visão</span><p>{mv.visao}</p></div>
         </div>
         <a class="link-arrow" href="/o-idata/">Saiba mais sobre o IDATA</a>
       </div>
@@ -160,8 +160,8 @@ const icons: Record<string, string> = {
       <div class="cta card">
         <div>
           <p class="eyebrow">Fale com o IDATA</p>
-          <h2>Tem um projeto com muitos dados?</h2>
-          <p class="lead">Escreva para idata@ufv.br ou ligue (31) 3612-2314. O prédio fica na Av. P.H. Rolfs, ao lado da agência do Banco do Brasil.</p>
+          <h2>{h.ctaTitulo}</h2>
+          <p class="lead">{h.ctaTexto}</p>
         </div>
         <a class="btn" href="/contatos/">Contatos e endereço</a>
       </div>
