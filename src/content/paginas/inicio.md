@@ -1,33 +1,33 @@
 ---
 title: Início
-heroEyebrow: "Universidade Federal de Viçosa · desde 2022"
-heroAntes: "Dados que viram"
-heroDestaque: "conhecimento"
-heroDepois: ", processos e produtos."
-heroTexto: "O IDATA reúne pesquisa e serviços em análise de dados e metadados, inteligência artificial e inteligência computacional, com abrangência multiusuária e multidisciplinar."
+heroEyebrow: Universidade Federal de Viçosa · desde 2022
+heroAntes: Dados que viram
+heroDestaque: conhecimento
+heroDepois: ', processos e produtos.'
+heroTexto: O IDATA reúne pesquisa e serviços em análise de dados e metadados, inteligência artificial e inteligência computacional, com abrangência multiusuária e multidisciplinar.
 slides:
   - rotulo: Evento
-    titulo: "3ª Semana de Inteligência Artificial"
-    texto: "Público de 8 países e mostra científica no prédio do IDATA."
-    imagem: ""
-    link: "/noticias/"
+    titulo: 3ª Semana de Inteligência Artificial
+    texto: Público de 8 países e mostra científica no prédio do IDATA.
+    imagem: /images/noticias/3semanaia-geral.jpg
+    link: /noticias/
   - rotulo: Infraestrutura
-    titulo: "Um prédio dedicado a dados"
-    texto: "Inaugurado em 2022 no centro do campus, ao lado da Pinacoteca."
-    imagem: ""
-    link: "/historico/"
+    titulo: Um prédio dedicado a dados
+    texto: Inaugurado em 2022 no centro do campus, ao lado da Pinacoteca.
+    imagem: ''
+    link: /historico/
   - rotulo: Pesquisa
-    titulo: "IA aplicada ao campo, aos animais e à saúde"
-    texto: "Seis áreas de pesquisa com líderes de vários departamentos."
-    imagem: ""
-    link: "/coordenacao/"
-areasTitulo: "Seis áreas, uma base de dados comum"
-areasTexto: "Cada área tem líderes do IDATA e de departamentos associados da UFV."
-sobreTitulo: "Dados de genômica, clima, solo e imagens, analisados no mesmo lugar"
-sobreImagem: ""
-sobreImagem2: ""
-ctaTitulo: "Tem um projeto com muitos dados?"
-ctaTexto: "Escreva para idata@ufv.br ou ligue (31) 3612-2314. O prédio fica na Av. P.H. Rolfs, ao lado da agência do Banco do Brasil."
+    titulo: IA aplicada ao campo, aos animais e à saúde
+    texto: Seis áreas de pesquisa com líderes de vários departamentos.
+    imagem: ''
+    link: /coordenacao/
+areasTitulo: Seis áreas, uma base de dados comum
+areasTexto: Cada área tem líderes do IDATA e de departamentos associados da UFV.
+sobreTitulo: Dados de genômica, clima, solo e imagens, analisados no mesmo lugar
+sobreImagem: ''
+sobreImagem2: ''
+ctaTitulo: Tem um projeto com muitos dados?
+ctaTexto: Escreva para idata@ufv.br ou ligue (31) 3612-2314. O prédio fica na Av. P.H. Rolfs, ao lado da agência do Banco do Brasil.
 ---
 
 O volume de dados disponíveis cresce a cada ano: bancos históricos, informações genômicas, dados climáticos e de solo, imagens e espectros. O IDATA avança no processamento desses dados, na inteligência computacional e no aprendizado de máquina para apoiar decisões e otimizar recursos.
