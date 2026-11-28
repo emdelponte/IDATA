@@ -14,7 +14,7 @@ slides:
   - rotulo: Infraestrutura
     titulo: Um prédio dedicado a dados
     texto: Inaugurado em 2022 no centro do campus, ao lado da Pinacoteca.
-    imagem: ''
+    imagem: /images/noticias/Idata1.webp
     link: /historico/
   - rotulo: Pesquisa
     titulo: IA aplicada ao campo, aos animais e à saúde
