@@ -3,7 +3,7 @@ title: Pesquisador vinculado ao IDATA publica livro sobre análise e visualizaç
 date: 2026-11-04
 category: Informativo
 summary: Obra gratuita trata a análise de dados como parte do processo científico, com análises reprodutíveis em R.
-image: ''
+image: /images/noticias/cover-a4.png
 imageAlt: Capa do livro
 draft: false
 ---
