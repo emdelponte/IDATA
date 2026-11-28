@@ -20,7 +20,7 @@ areasTitulo: Seis áreas, uma base de dados comum
 areasTexto: Cada área tem líderes do IDATA e de departamentos associados da UFV.
 sobreTitulo: Dados de genômica, clima, solo e imagens, analisados no mesmo lugar
 sobreImagem: /images/noticias/Idata1.webp
-sobreImagem2: /images/noticias/conversa.jpeg
+sobreImagem2: /images/noticias/hugo.jpg
 ctaTitulo: Tem um projeto com muitos dados?
 ctaTexto: Escreva para idata@ufv.br ou ligue (31) 3612-2314. O prédio fica na Av. P.H. Rolfs, ao lado da agência do Banco do Brasil.
 ---
