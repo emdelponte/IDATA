@@ -2,36 +2,34 @@
 import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
 import Placeholder from '../components/Placeholder.astro';
-const marcos = [
-  { ano: '2010', titulo: 'Proposta ao CT-Infra', texto: 'O então pró-reitor de pesquisa e pós-graduação, Prof. Cosme Damião Cruz, submete o subprojeto "Instituto Brasileiro de Análise e Prospecção de Dados e Metadados" ao edital MCT/FINEP/CT-Infra Proinfra 02/2010. O subprojeto é aprovado com valor recomendado de R$ 1.600.000,00.' },
-  { ano: 'Planejamento', titulo: 'Escolha do local', texto: 'O campo experimental da Genética chegou a ser considerado, mas a localização afastada e a distância da Diretoria de Tecnologia da Informação (DTI) levaram à escolha de uma área central, antes do Departamento de Física, entre a Pinacoteca e o Banco do Brasil.' },
-  { ano: '28/06/2022', titulo: 'Inauguração do prédio', texto: 'A edificação é inaugurada pelo reitor Demetrius David da Silva e pela vice-reitora Rejane Nascentes.' },
-  { ano: '06/03/2024', titulo: 'Criação e Regimento', texto: 'O Conselho Universitário (CONSU) aprova a criação e o Regimento do IDATA.' },
-  { ano: '2024', titulo: 'Primeiro diretor', texto: 'O Prof. Leonardo Lopes Bhering, do Departamento de Biologia Geral, é escolhido o primeiro diretor do IDATA (2024–2026).' },
-  { ano: 'Atual', titulo: 'Nova direção', texto: 'O Prof. Kaio Olimpio das Graças Dias assume a direção do Instituto.' },
-];
+import { getEntry } from 'astro:content';
+const p = (await getEntry('paginas', 'historico'))!;
+const d = p.data as any;
+const marcos: { quando: string; titulo: string; texto: string }[] = d.marcos ?? [];
+const ex: string[] = d.exDiretores ?? [];
 ---
-<Base title="Histórico">
-  <PageHero title="Histórico" eyebrow="Institucional" trail={[{ label: 'O IDATA', href: '/o-idata/' }, { label: 'Histórico' }]}
-    lead="Do edital de infraestrutura de 2010 ao instituto aprovado pelo Conselho Universitário em 2024." />
+<Base title={d.title}>
+  <PageHero title={d.title} eyebrow="Institucional" trail={[{ label: 'O IDATA', href: '/o-idata/' }, { label: d.title }]} lead={d.lead} />
   <section class="section">
     <div class="wrap split">
       <ol class="timeline">
         {marcos.map((m) => (
           <li>
-            <span class="when">{m.ano}</span>
+            <span class="when">{m.quando}</span>
             <h3>{m.titulo}</h3>
             <p>{m.texto}</p>
           </li>
         ))}
       </ol>
       <div class="stack">
-        <Placeholder label="Foto histórica da obra · 4:3" ratio="4 / 3" />
-        <Placeholder label="Foto da inauguração · 4:3" ratio="4 / 3" />
-        <div class="card exdir">
-          <p class="eyebrow">Ex-diretores</p>
-          <p>Leonardo Bhering (2024–2026)</p>
-        </div>
+        <Placeholder label="Foto histórica da obra · 4:3" ratio="4 / 3" src={d.imagem1 || undefined} />
+        <Placeholder label="Foto da inauguração · 4:3" ratio="4 / 3" src={d.imagem2 || undefined} />
+        {ex.length > 0 && (
+          <div class="card exdir">
+            <p class="eyebrow">Ex-diretores</p>
+            {ex.map((e) => <p>{e}</p>)}
+          </div>
+        )}
       </div>
     </div>
   </section>

@@ -2,22 +2,24 @@
 import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
 import Placeholder from '../components/Placeholder.astro';
+import { getEntry } from 'astro:content';
+const d = (await getEntry('paginas', 'missao'))!.data as any;
 ---
-<Base title="Missão e Visão">
-  <PageHero title="Missão e Visão" eyebrow="O IDATA" trail={[{ label: "O IDATA", href: "/o-idata/" }, { label: "Missão e Visão" }]} />
+<Base title={d.title}>
+  <PageHero title={d.title} eyebrow="O IDATA" trail={[{ label: 'O IDATA', href: '/o-idata/' }, { label: d.title }]} />
   <section class="section">
     <div class="wrap grid grid-2">
       <article class="mv-card card">
         <span class="eyebrow">Missão</span>
-        <p class="big">Gestão e análise de dados e metadados, transformando-os em conhecimento, processos e produtos.</p>
+        <p class="big">{d.missao}</p>
       </article>
       <article class="mv-card card">
         <span class="eyebrow">Visão</span>
-        <p class="big">Ser referência global na gestão e análise de dados e metadados, integrando competências para promover desenvolvimento técnico-científico e social.</p>
+        <p class="big">{d.visao}</p>
       </article>
     </div>
     <div class="wrap" style="margin-top:1.25rem">
-      <Placeholder label="Imagem panorâmica institucional · 21:9" ratio="21 / 9" />
+      <Placeholder label="Imagem panorâmica institucional · 21:9" ratio="21 / 9" src={d.imagem || undefined} />
     </div>
   </section>
 </Base>

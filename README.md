@@ -16,6 +16,7 @@ npm run build      # gera o site final em dist/
 | O quê | Onde |
 |---|---|
 | Notícias (uma por arquivo) | `src/content/noticias/*.md` |
+| Textos das páginas institucionais | `src/content/paginas/*.md` |
 | Equipe, laboratórios, áreas, contatos | `src/data/*.json` |
 | Menu | `src/data/nav.json` |
 | Páginas | `src/pages/` |

@@ -16,4 +16,11 @@ const noticias = defineCollection({
   }),
 });
 
-export const collections = { noticias };
+// Textos das páginas institucionais (um arquivo por página em src/content/paginas/).
+// Os campos variam por página; o painel /admin define o formulário de cada uma.
+const paginas = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './src/content/paginas' }),
+  schema: z.object({ title: z.string() }).passthrough(),
+});
+
+export const collections = { noticias, paginas };

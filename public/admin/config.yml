@@ -31,6 +31,104 @@ collections:
       - { name: draft, label: Rascunho (não publicar), widget: boolean, default: false }
       - { name: body, label: Texto, widget: markdown }
 
+  - name: paginas
+    label: Páginas do site
+    description: Textos e imagens das páginas institucionais.
+    files:
+      - name: inicio
+        label: Início (página principal)
+        file: src/content/paginas/inicio.md
+        fields:
+          - { name: title, label: Título interno, widget: hidden, default: Início }
+          - { name: heroEyebrow, label: Linha acima do título, widget: string }
+          - { name: heroAntes, label: "Título: início", widget: string }
+          - { name: heroDestaque, label: "Título: palavra em destaque", widget: string }
+          - { name: heroDepois, label: "Título: final", widget: string }
+          - { name: heroTexto, label: Texto de abertura, widget: text }
+          - name: slides
+            label: Destaques do carrossel
+            label_singular: Destaque
+            widget: list
+            summary: "{{titulo}}"
+            fields:
+              - { name: rotulo, label: Rótulo (ex. Evento), widget: string }
+              - { name: titulo, label: Título, widget: string }
+              - { name: texto, label: Texto curto, widget: string }
+              - { name: imagem, label: Foto (16:10), widget: image, required: false }
+              - { name: link, label: "Link (ex. /noticias/)", widget: string, required: false }
+          - { name: areasTitulo, label: "Áreas de pesquisa: título", widget: string }
+          - { name: areasTexto, label: "Áreas de pesquisa: texto", widget: string }
+          - { name: sobreTitulo, label: "Bloco O Instituto: título", widget: string }
+          - { name: body, label: "Bloco O Instituto: texto", widget: markdown }
+          - { name: sobreImagem, label: "Bloco O Instituto: foto grande (4:3)", widget: image, required: false }
+          - { name: sobreImagem2, label: "Bloco O Instituto: foto pequena (1:1)", widget: image, required: false }
+          - { name: ctaTitulo, label: "Bloco de contato: título", widget: string }
+          - { name: ctaTexto, label: "Bloco de contato: texto", widget: text }
+      - name: o-idata
+        label: O IDATA
+        file: src/content/paginas/o-idata.md
+        fields:
+          - { name: title, label: Título, widget: string }
+          - { name: lead, label: Subtítulo, widget: string }
+          - { name: body, label: Texto, widget: markdown }
+          - { name: imagem1, label: Foto 1 (4:3), widget: image, required: false }
+          - { name: imagem2, label: Foto 2 (16:9), widget: image, required: false }
+      - name: historico
+        label: Histórico
+        file: src/content/paginas/historico.md
+        fields:
+          - { name: title, label: Título, widget: string }
+          - { name: lead, label: Subtítulo, widget: string }
+          - name: marcos
+            label: Linha do tempo
+            label_singular: Marco
+            widget: list
+            summary: "{{quando}} · {{titulo}}"
+            fields:
+              - { name: quando, label: "Quando (ano ou data)", widget: string }
+              - { name: titulo, label: Título, widget: string }
+              - { name: texto, label: Texto, widget: text }
+          - { name: exDiretores, label: Ex-diretores, widget: list, required: false }
+          - { name: imagem1, label: Foto 1 (4:3), widget: image, required: false }
+          - { name: imagem2, label: Foto 2 (4:3), widget: image, required: false }
+      - name: missao
+        label: Missão e Visão
+        file: src/content/paginas/missao.md
+        fields:
+          - { name: title, label: Título, widget: string }
+          - { name: missao, label: Missão, widget: text }
+          - { name: visao, label: Visão, widget: text }
+          - { name: imagem, label: Imagem panorâmica (21:9), widget: image, required: false }
+      - name: coordenacao
+        label: Coordenação
+        file: src/content/paginas/coordenacao.md
+        fields:
+          - { name: title, label: Título, widget: string }
+          - { name: diretorCargo, label: Cargo, widget: string }
+          - { name: diretorNome, label: Nome, widget: string }
+          - { name: diretorEmail, label: E-mail, widget: string, required: false }
+          - { name: diretorTelefone, label: Telefone, widget: string, required: false }
+          - { name: diretorSite, label: Site, widget: string, required: false }
+          - { name: diretorFoto, label: Foto (1:1), widget: image, required: false }
+          - { name: body, label: Minicurrículo, widget: markdown }
+          - { name: exDiretores, label: Histórico de diretores, widget: list, required: false }
+      - name: servicos
+        label: Serviços
+        file: src/content/paginas/servicos.md
+        fields:
+          - { name: title, label: Título, widget: string }
+          - { name: lead, label: Subtítulo, widget: string }
+          - { name: aviso, label: Aviso em destaque (deixe vazio para ocultar), widget: string, required: false }
+          - { name: body, label: Texto de introdução, widget: markdown, required: false }
+          - name: servicos
+            label: Serviços
+            label_singular: Serviço
+            widget: list
+            summary: "{{titulo}}"
+            fields:
+              - { name: titulo, label: Título, widget: string }
+              - { name: descricao, label: Descrição, widget: text }
+
   - name: dados
     label: Páginas e listas
     files:
