@@ -1,10 +1,11 @@
 ---
-title: "3ª Semana de Inteligência Artificial do IDATA/UFV reúne público de 8 países e encerra programação com mostra científica"
+title: 3ª Semana de Inteligência Artificial do IDATA/UFV reúne público de 8 países e encerra programação com mostra científica
 date: 2026-11-27
-summary: "Dois dias de palestras online com audiência em 8 países e uma sessão de banners presencial no 3º andar do IDATA."
 category: Eventos
-image: ""
-imageAlt: "Sessão de banners da 3ª Semana de IA no IDATA"
+summary: Dois dias de palestras online com audiência em 8 países e uma sessão de banners presencial no 3º andar do IDATA.
+image: /images/noticias/3semanaia-geral.jpg
+imageAlt: Sessão de banners da 3ª Semana de IA no IDATA
+draft: false
 ---
 
 Entre os dias 24 e 26 de novembro de 2026, o Instituto de Inteligência Artificial e Computacional (IDATA) da Universidade Federal de Viçosa (UFV) realizou a 3ª Semana de Inteligência Artificial, consolidando o evento como um espaço de integração entre ensino, pesquisa, extensão e sociedade.
