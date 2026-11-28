@@ -1,0 +1,96 @@
+# Configuração do painel de edição (Sveltia CMS, compatível com Decap CMS).
+# 1) Troque "ORGANIZACAO/idata-site" pelo repositório real no GitHub.
+# 2) Para login, siga o README (Cloudflare Pages/Netlify + GitHub OAuth).
+backend:
+  name: github
+  repo: emdelponte/IDATA
+  branch: main
+  # base_url: https://sveltia-cms-auth.SEU-USUARIO.workers.dev
+
+locale: pt
+site_url: https://idata.ufv.br
+media_folder: public/images/noticias
+public_folder: /images/noticias
+
+collections:
+  - name: noticias
+    label: Notícias
+    label_singular: Notícia
+    folder: src/content/noticias
+    create: true
+    slug: "{{year}}-{{month}}-{{day}}-{{slug}}"
+    sortable_fields: [date, title]
+    summary: "{{date | date('DD/MM/YYYY')}} · {{title}}"
+    fields:
+      - { name: title, label: Título, widget: string }
+      - { name: date, label: Data, widget: datetime, time_format: false, date_format: "DD/MM/YYYY", format: "YYYY-MM-DD" }
+      - { name: category, label: Categoria, widget: select, options: [Informativo, Eventos, Parcerias, Publicações, Editais], default: Informativo }
+      - { name: summary, label: Resumo (aparece nos cartões), widget: text }
+      - { name: image, label: Foto principal, widget: image, required: false }
+      - { name: imageAlt, label: Descrição da foto (acessibilidade), widget: string, required: false }
+      - { name: draft, label: Rascunho (não publicar), widget: boolean, default: false }
+      - { name: body, label: Texto, widget: markdown }
+
+  - name: dados
+    label: Páginas e listas
+    files:
+      - name: equipe
+        label: Pesquisadores
+        file: src/data/equipe.json
+        fields:
+          - name: pessoas
+            label: Pessoas
+            label_singular: Pessoa
+            widget: list
+            root: true
+            summary: "{{nome}} · {{unidade}}"
+            fields:
+              - { name: nome, label: Nome, widget: string }
+              - { name: unidade, label: Departamento ou unidade, widget: string }
+              - { name: email, label: E-mail, widget: string }
+              - { name: lattes, label: Link do Lattes, widget: string, required: false }
+              - { name: foto, label: Foto, widget: image, required: false }
+      - name: laboratorios
+        label: Laboratórios associados
+        file: src/data/laboratorios.json
+        fields:
+          - name: labs
+            label: Laboratórios
+            label_singular: Laboratório
+            widget: list
+            root: true
+            summary: "{{sigla}}"
+            fields:
+              - { name: sigla, label: Sigla, widget: string }
+              - { name: nome, label: Nome, widget: string }
+              - { name: url, label: Site, widget: string, required: false }
+      - name: areas
+        label: Áreas de pesquisa
+        file: src/data/areas.json
+        fields:
+          - name: areas
+            label: Áreas
+            widget: list
+            root: true
+            summary: "{{area}}"
+            fields:
+              - { name: area, label: Área, widget: string }
+              - { name: lideres, label: Líderes, widget: list }
+              - { name: icone, label: Ícone, widget: select, options: [folha, animal, clima, dna, dados, rede] }
+      - name: site
+        label: Contatos e redes
+        file: src/data/site.json
+        fields:
+          - { name: nome, label: Sigla, widget: string }
+          - { name: nomeCompleto, label: Nome completo, widget: string }
+          - { name: telefone, label: Telefone, widget: string }
+          - { name: email, label: E-mail, widget: string }
+          - { name: endereco, label: Endereço, widget: text }
+          - { name: regimento, label: Link do Regimento (PDF), widget: string }
+          - name: redes
+            label: Redes sociais
+            widget: list
+            fields:
+              - { name: nome, label: Rede, widget: string }
+              - { name: rotulo, label: Perfil, widget: string }
+              - { name: url, label: Link, widget: string, required: false }

@@ -1,0 +1,11 @@
+[
+  { "sigla": "Biometria", "nome": "Laboratório de Biometria", "url": "https://biometria.ufv.br/" },
+  { "sigla": "Bioinformática", "nome": "Laboratório de Bioinformática", "url": "https://bioinformatica.ufv.br/" },
+  { "sigla": "LICAE", "nome": "Laboratório de Inteligência Computacional e Aprendizado Estatístico", "url": "https://www.licae.ufv.br/" },
+  { "sigla": "Cluster", "nome": "Cluster UFV", "url": "https://dct.ufv.br/" },
+  { "sigla": "DTI", "nome": "Diretoria de Tecnologia da Informação", "url": "https://www1.dti.ufv.br/" },
+  { "sigla": "LAPEA", "nome": "Laboratório de Análises e Pesquisa em Estatística Aplicada", "url": "https://lapea.ufv.br/" },
+  { "sigla": "LADBio", "nome": "Laboratório de Agricultura Digital e Bioinformática", "url": "https://ladbio.ufv.br/" },
+  { "sigla": "LaBio", "nome": "Laboratório de Bioinformática (UFMG)", "url": "https://homepages.dcc.ufmg.br/~sabrinas/home.html" },
+  { "sigla": "LAB-GPMEEC", "nome": "Laboratório de Modelagem, Educação Estatística e Ciência de Dados", "url": "" }
+]

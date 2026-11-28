@@ -1,0 +1,40 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Placeholder from '../components/Placeholder.astro';
+import site from '../data/site.json';
+---
+<Base title="Contatos">
+  <PageHero title="Contatos" eyebrow="Fale com o IDATA" trail={[{ label: 'Contatos' }]}
+    lead="Universidade Federal de Viçosa, Campus Viçosa." />
+  <section class="section">
+    <div class="wrap split">
+      <div class="grid">
+        <div class="info card">
+          <div><span class="eyebrow">Telefone</span><p class="v">{site.telefone}</p></div>
+          <div><span class="eyebrow">E-mail</span><p class="v">{site.email}</p></div>
+          <div><span class="eyebrow">Endereço</span><p>{site.endereco}</p></div>
+        </div>
+        <div class="info card">
+          <span class="eyebrow">Redes sociais</span>
+          <ul class="redes">
+            {site.redes.map((r) => <li>{r.url ? <a href={r.url}>{r.nome}</a> : <span>{r.nome}</span>}<span>{r.rotulo}</span></li>)}
+          </ul>
+        </div>
+      </div>
+      <div class="grid">
+        <Placeholder label="Mapa estático ou foto da localização · 4:3" ratio="4 / 3" />
+        <p class="hint">Formulário de contato: num site estático, pode ser ligado a um serviço como Formspree sem precisar de servidor.</p>
+      </div>
+    </div>
+  </section>
+</Base>
+<style>
+  .info { padding: 1.4rem; display: grid; gap: 1.1rem; box-shadow: none; }
+  .info > div { display: grid; gap: .35rem; }
+  .v { font: 600 var(--step-1)/1.2 var(--font-display); }
+  .redes { list-style: none; margin: 0; padding: 0; display: grid; gap: .5rem; }
+  .redes li { display: flex; justify-content: space-between; gap: 1rem; border-bottom: 1px solid var(--line); padding-bottom: .5rem; }
+  .redes li span:last-child { color: var(--muted); font: 500 .85rem/1.6 var(--font-mono); }
+  .hint { color: var(--muted); font-size: .9rem; }
+</style>

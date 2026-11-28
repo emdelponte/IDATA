@@ -1,0 +1,13 @@
+---
+// Espaço reservado para imagem. Quando houver foto, passe `src` e ela ocupa o quadro.
+interface Props { label: string; ratio?: string; src?: string; alt?: string; class?: string }
+const { label, ratio = '16 / 9', src, alt = '', class: cls = '' } = Astro.props;
+---
+<div class={`ph ${cls}`} style={`aspect-ratio:${ratio}`}>
+  {src ? <img src={src} alt={alt} loading="lazy" /> : (
+    <span>
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="m21 17-5-5-9 8"/></svg>
+      {label}
+    </span>
+  )}
+</div>
