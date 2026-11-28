@@ -1,0 +1,310 @@
+---
+import Base from '../layouts/Base.astro';
+import Placeholder from '../components/Placeholder.astro';
+import NewsCard from '../components/NewsCard.astro';
+import { getCollection } from 'astro:content';
+import areas from '../data/areas.json';
+import labs from '../data/laboratorios.json';
+import equipe from '../data/equipe.json';
+
+const noticias = (await getCollection('noticias', ({ data }) => !data.draft))
+  .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf())
+  .slice(0, 4);
+
+const slides = [
+  { kicker: 'Evento', title: '3ª Semana de Inteligência Artificial', text: 'Público de 8 países e mostra científica no prédio do IDATA.', label: 'Foto de destaque 1 · 16:10', href: noticias[0] ? `/noticias/${noticias[0].id}/` : '/noticias/' },
+  { kicker: 'Infraestrutura', title: 'Um prédio dedicado a dados', text: 'Inaugurado em 2022 no centro do campus, ao lado da Pinacoteca.', label: 'Foto do prédio do IDATA · 16:10', href: '/historico/' },
+  { kicker: 'Pesquisa', title: 'IA aplicada ao campo, aos animais e à saúde', text: 'Seis áreas de pesquisa com líderes de vários departamentos.', label: 'Foto de laboratório · 16:10', href: '/coordenacao/' },
+];
+
+const icons: Record<string, string> = {
+  folha: '<path d="M5 19c8 0 14-6 14-14-8 0-14 6-14 14Z"/><path d="M5 19 14 10"/>',
+  animal: '<circle cx="12" cy="13" r="5"/><circle cx="6" cy="6" r="2"/><circle cx="18" cy="6" r="2"/>',
+  clima: '<path d="M7 18h10a4 4 0 0 0 0-8 6 6 0 0 0-11.6 1.5A3.3 3.3 0 0 0 7 18Z"/>',
+  dna: '<path d="M7 3c0 6 10 6 10 12s-10 6-10 6"/><path d="M17 3c0 6-10 6-10 12"/><path d="M8 7h8M8 17h8"/>',
+  dados: '<ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v6c0 1.7 3.1 3 7 3s7-1.3 7-3V6"/><path d="M5 12v6c0 1.7 3.1 3 7 3s7-1.3 7-3v-6"/>',
+  rede: '<circle cx="5" cy="12" r="2"/><circle cx="19" cy="5" r="2"/><circle cx="19" cy="19" r="2"/><path d="m7 11 10-5M7 13l10 5"/>',
+};
+---
+<Base>
+  <section class="hero">
+    <canvas class="hero-net" aria-hidden="true"></canvas>
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <p class="eyebrow">Universidade Federal de Viçosa · desde 2022</p>
+        <h1>Dados que viram <span class="hl">conhecimento</span>, processos e produtos.</h1>
+        <p class="lead">O IDATA reúne pesquisa e serviços em análise de dados e metadados, inteligência artificial e inteligência computacional, com abrangência multiusuária e multidisciplinar.</p>
+        <div class="hero-ctas">
+          <a class="btn" href="/o-idata/">Conheça o IDATA</a>
+          <a class="btn ghost" href="/servicos/">Serviços oferecidos</a>
+        </div>
+      </div>
+
+      <div class="carousel" aria-roledescription="carrossel" aria-label="Destaques">
+        <div class="slides">
+          {slides.map((s, i) => (
+            <a class={`slide ${i === 0 ? 'is-active' : ''}`} href={s.href} aria-hidden={i === 0 ? 'false' : 'true'} tabindex={i === 0 ? 0 : -1}>
+              <Placeholder label={s.label} ratio="16 / 10" />
+              <div class="slide-cap">
+                <span class="eyebrow">{s.kicker}</span>
+                <strong>{s.title}</strong>
+                <span>{s.text}</span>
+              </div>
+            </a>
+          ))}
+        </div>
+        <div class="carousel-ui">
+          <div class="dots" role="tablist">
+            {slides.map((s, i) => <button type="button" class={`dot ${i === 0 ? 'is-active' : ''}`} aria-label={`Destaque ${i + 1}: ${s.title}`}></button>)}
+          </div>
+          <div class="arrows">
+            <button type="button" class="prev" aria-label="Destaque anterior"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m15 18-6-6 6-6"/></svg></button>
+            <button type="button" class="next" aria-label="Próximo destaque"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m9 18 6-6-6-6"/></svg></button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="wrap">
+      <dl class="stats">
+        <div><dt>Áreas de pesquisa</dt><dd data-count={areas.length}>{areas.length}</dd></div>
+        <div><dt>Pesquisadores e técnicos</dt><dd data-count={equipe.length}>{equipe.length}</dd></div>
+        <div><dt>Laboratórios associados</dt><dd data-count={labs.length}>{labs.length}</dd></div>
+        <div><dt>Prédio inaugurado</dt><dd>28/06/2022</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">Informativo</p>
+          <h2>Notícias</h2>
+        </div>
+        <a class="link-arrow" href="/noticias/">Todas as notícias</a>
+      </div>
+      <div class="grid news-grid">
+        {noticias.slice(0, 3).map((n, i) => (
+          <NewsCard id={n.id} feature={i === 0} {...n.data} />
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section areas-band">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">Pesquisa</p>
+          <h2>Seis áreas, uma base de dados comum</h2>
+          <p class="lead">Cada área tem líderes do IDATA e de departamentos associados da UFV.</p>
+        </div>
+        <a class="link-arrow" href="/coordenacao/">Ver coordenação</a>
+      </div>
+      <div class="grid grid-3">
+        {areas.map((a) => (
+          <article class="area card">
+            <span class="area-icon" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" set:html={icons[a.icone]} /></span>
+            <h3>{a.area}</h3>
+            <ul>{a.lideres.map((l) => <li>{l}</li>)}</ul>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap split">
+      <div class="about-media">
+        <Placeholder label="Foto da fachada do IDATA · 4:3" ratio="4 / 3" />
+        <Placeholder label="Foto de equipe · 1:1" ratio="1 / 1" class="about-inset" />
+      </div>
+      <div class="prose">
+        <p class="eyebrow">O Instituto</p>
+        <h2>Dados de genômica, clima, solo e imagens, analisados no mesmo lugar</h2>
+        <p>O volume de dados disponíveis cresce a cada ano: bancos históricos, informações genômicas, dados climáticos e de solo, imagens e espectros. O IDATA avança no processamento desses dados, na inteligência computacional e no aprendizado de máquina para apoiar decisões e otimizar recursos.</p>
+        <p>O Instituto tem abrangência nacional, desenvolve produtos tecnológicos, divulga conhecimento científico e capacita pessoas em inteligência computacional, com atenção especial à agricultura.</p>
+        <div class="mv">
+          <div><span class="eyebrow">Missão</span><p>Gestão e análise de dados e metadados, transformando-os em conhecimento, processos e produtos.</p></div>
+          <div><span class="eyebrow">Visão</span><p>Ser referência global na gestão e análise de dados e metadados, integrando competências para promover desenvolvimento técnico-científico e social.</p></div>
+        </div>
+        <a class="link-arrow" href="/o-idata/">Saiba mais sobre o IDATA</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section labs-band">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">Rede</p>
+          <h2>Laboratórios associados</h2>
+        </div>
+        <a class="link-arrow" href="/laboratorios/">Ver todos</a>
+      </div>
+    </div>
+    <div class="marquee" aria-label="Laboratórios associados">
+      <div class="marquee-track">
+        {[...labs, ...labs].map((l, i) => (
+          <a class="lab-chip" href={l.url || '/laboratorios/'} aria-hidden={i >= labs.length ? 'true' : undefined} tabindex={i >= labs.length ? -1 : undefined}>
+            <strong>{l.sigla}</strong><span>{l.nome}</span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="cta card">
+        <div>
+          <p class="eyebrow">Fale com o IDATA</p>
+          <h2>Tem um projeto com muitos dados?</h2>
+          <p class="lead">Escreva para idata@ufv.br ou ligue (31) 3612-2314. O prédio fica na Av. P.H. Rolfs, ao lado da agência do Banco do Brasil.</p>
+        </div>
+        <a class="btn" href="/contatos/">Contatos e endereço</a>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .hero { position: relative; overflow: hidden; background: radial-gradient(1200px 500px at 85% -10%, var(--mint-2), transparent 60%), linear-gradient(180deg, var(--mint) 0%, var(--bg) 85%); border-bottom: 1px solid var(--line); }
+  .hero-net { position: absolute; inset: 0; width: 100%; height: 100%; opacity: .9; pointer-events: none; }
+  .hero-grid { position: relative; display: grid; grid-template-columns: 1.05fr 1fr; gap: clamp(2rem, 5vw, 4rem); align-items: center; padding-block: clamp(2.5rem, 6vw, 5rem) 2rem; }
+  .hero-grid > * { min-width: 0; }
+  .hero-copy { display: grid; gap: 1.2rem; }
+  .hl { color: var(--green-ink); background: linear-gradient(transparent 62%, color-mix(in srgb, var(--lime) 45%, transparent) 62%); padding-inline: .1em; }
+  .hero-ctas { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: .4rem; }
+
+  .carousel { position: relative; display: grid; gap: .8rem; }
+  .slides { position: relative; aspect-ratio: 16 / 10; max-width: 100%; border-radius: 20px; overflow: hidden; box-shadow: var(--shadow); background: var(--surface); }
+  .slide { position: absolute; inset: 0; opacity: 0; transform: scale(1.03); transition: opacity .7s ease, transform 1.2s ease; text-decoration: none; color: inherit; }
+  .slide.is-active { opacity: 1; transform: none; z-index: 1; }
+  .slide :global(.ph) { height: 100%; border-radius: 0; border: 0; }
+  .slide :global(.ph > span) { position: absolute; top: 1rem; left: 1rem; }
+  .slide-cap { position: absolute; left: 1rem; right: 1rem; bottom: 1rem; display: grid; gap: .25rem; padding: .9rem 1rem; border-radius: 12px; background: color-mix(in srgb, var(--surface) 90%, transparent); backdrop-filter: blur(8px); border: 1px solid var(--line); }
+  .slide-cap strong { font: 600 1.1rem/1.25 var(--font-display); }
+  .slide-cap span:last-child { color: var(--muted); font-size: .9rem; }
+  .carousel-ui { display: flex; justify-content: space-between; align-items: center; }
+  .dots { display: flex; gap: .4rem; }
+  .dot { width: 28px; height: 6px; border-radius: 99px; border: 0; background: var(--line); cursor: pointer; padding: 0; position: relative; overflow: hidden; }
+  .dot.is-active { background: var(--mint-2); }
+  .dot.is-active::after { content: ""; position: absolute; inset: 0; background: var(--green); transform-origin: left; animation: fill 6s linear forwards; }
+  @keyframes fill { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+  .arrows { display: flex; gap: .4rem; }
+  .arrows button { width: 38px; height: 38px; border-radius: 50%; border: 1px solid var(--line); background: var(--surface); color: var(--ink); cursor: pointer; display: grid; place-items: center; }
+  .arrows button:hover { border-color: var(--green); color: var(--green-ink); }
+
+  .stats { position: relative; display: grid; grid-template-columns: repeat(4, 1fr); margin: 1rem 0 2.5rem; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); }
+  .stats > div { padding: 1.1rem 1.3rem; display: flex; flex-direction: column-reverse; gap: .2rem; }
+  .stats > div + div { border-left: 1px solid var(--line); }
+  .stats dt { color: var(--muted); font-size: .85rem; }
+  .stats dd { margin: 0; font: 700 var(--step-2)/1 var(--font-display); color: var(--green-ink); font-variant-numeric: tabular-nums; }
+
+  .news-grid { grid-template-columns: repeat(3, 1fr); }
+  @media (min-width: 900px) {
+    .news-grid :global(.feature) { grid-column: span 2; grid-row: span 2; grid-template-columns: none; grid-template-rows: auto 1fr; }
+    .news-grid :global(.feature .ph) { height: auto; border-right: 0; border-bottom: 1px solid var(--line); }
+    .news-grid :global(.news-card:not(.feature) .ph) { display: none; }
+  }
+  @media (max-width: 899px) { .news-grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); } }
+
+  .areas-band { background: var(--surface); border-block: 1px solid var(--line); }
+  .area { padding: 1.4rem; display: grid; gap: .7rem; align-content: start; box-shadow: none; background: var(--bg); transition: border-color .2s, transform .2s; }
+  .area:hover { border-color: var(--green); transform: translateY(-2px); }
+  .area-icon { width: 48px; height: 48px; border-radius: 12px; display: grid; place-items: center; background: var(--mint); color: var(--green-ink); }
+  .area ul { list-style: none; margin: 0; padding: 0; color: var(--muted); font-size: .92rem; display: grid; gap: .2rem; }
+
+  .about-media { position: relative; padding: 0 12% 12% 0; }
+  .about-media :global(.about-inset) { position: absolute; right: 0; bottom: 0; width: 42%; border: 4px solid var(--bg); box-shadow: var(--shadow); }
+  .mv { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: 1rem; }
+  .mv > div { display: grid; gap: .5rem; padding: 1rem 1.1rem; border-radius: 12px; background: var(--mint); }
+  .mv p { font-size: .95rem; }
+
+  .labs-band { padding-bottom: clamp(3rem, 6vw, 5rem); }
+  .marquee { overflow: hidden; mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
+  .marquee-track { display: flex; gap: 1rem; width: max-content; animation: slide 45s linear infinite; padding-block: .3rem; }
+  .marquee:hover .marquee-track { animation-play-state: paused; }
+  @keyframes slide { to { transform: translateX(calc(-50% - .5rem)); } }
+  .lab-chip { display: grid; gap: .2rem; width: 260px; padding: 1rem 1.2rem; border-radius: var(--radius); background: var(--surface); border: 1px solid var(--line); text-decoration: none; color: var(--ink); }
+  .lab-chip:hover { border-color: var(--green); }
+  .lab-chip strong { font: 700 1.15rem/1.1 var(--font-display); color: var(--green-ink); }
+  .lab-chip span { font-size: .85rem; color: var(--muted); line-height: 1.35; }
+  @media (prefers-reduced-motion: reduce) { .marquee-track { flex-wrap: wrap; width: auto; } }
+
+  .cta { display: flex; flex-wrap: wrap; gap: 1.5rem 3rem; align-items: center; justify-content: space-between; padding: clamp(1.5rem, 4vw, 2.75rem); background: linear-gradient(120deg, var(--mint), var(--surface) 70%); }
+  .cta > div { display: grid; gap: .7rem; max-width: 60ch; }
+
+  @media (max-width: 900px) {
+    .hero-grid { grid-template-columns: 1fr; }
+    .stats { grid-template-columns: repeat(2, 1fr); }
+    .stats > div:nth-child(3) { border-left: 0; }
+    .stats > div:nth-child(n+3) { border-top: 1px solid var(--line); }
+  }
+</style>
+
+<script is:inline>
+  (function () {
+    var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    // Carrossel de destaques
+    var root = document.querySelector('.carousel');
+    if (root) {
+      var slides = root.querySelectorAll('.slide');
+      var dots = root.querySelectorAll('.dot');
+      var cur = 0, timer = null;
+      var show = function (i) {
+        cur = (i + slides.length) % slides.length;
+        slides.forEach(function (s, k) { s.classList.toggle('is-active', k === cur); s.setAttribute('aria-hidden', k === cur ? 'false' : 'true'); s.tabIndex = k === cur ? 0 : -1; });
+        dots.forEach(function (d, k) { d.classList.remove('is-active'); void d.offsetWidth; d.classList.toggle('is-active', k === cur); });
+      };
+      var play = function () { if (reduce) return; clearInterval(timer); timer = setInterval(function () { show(cur + 1); }, 6000); };
+      root.querySelector('.next').addEventListener('click', function () { show(cur + 1); play(); });
+      root.querySelector('.prev').addEventListener('click', function () { show(cur - 1); play(); });
+      dots.forEach(function (d, k) { d.addEventListener('click', function () { show(k); play(); }); });
+      root.addEventListener('mouseenter', function () { clearInterval(timer); });
+      root.addEventListener('mouseleave', play);
+      play();
+    }
+
+    // Rede de nós no fundo do topo
+    var cv = document.querySelector('.hero-net');
+    if (!cv) return;
+    var ctx = cv.getContext('2d'), nodes = [], W = 0, H = 0, dpr = Math.min(window.devicePixelRatio || 1, 2);
+    var colors = function () {
+      var cs = getComputedStyle(document.documentElement);
+      return { a: cs.getPropertyValue('--green').trim() || '#2f9a1c', b: cs.getPropertyValue('--lime').trim() || '#7bd84a' };
+    };
+    var col = colors();
+    var resize = function () {
+      var r = cv.getBoundingClientRect(); W = r.width; H = r.height;
+      cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      var n = Math.round(Math.min(70, W * H / 16000));
+      nodes = [];
+      for (var i = 0; i < n; i++) nodes.push({ x: Math.random() * W, y: Math.random() * H, vx: (Math.random() - .5) * .25, vy: (Math.random() - .5) * .25, r: 1.2 + Math.random() * 2.2, k: Math.random() < .3 });
+    };
+    var draw = function () {
+      ctx.clearRect(0, 0, W, H);
+      for (var i = 0; i < nodes.length; i++) {
+        var p = nodes[i];
+        for (var j = i + 1; j < nodes.length; j++) {
+          var q = nodes[j], dx = p.x - q.x, dy = p.y - q.y, d = dx * dx + dy * dy;
+          if (d < 140 * 140) { ctx.globalAlpha = (1 - Math.sqrt(d) / 140) * .35; ctx.strokeStyle = col.a; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(q.x, q.y); ctx.stroke(); }
+        }
+      }
+      ctx.globalAlpha = .85;
+      nodes.forEach(function (p) { ctx.fillStyle = p.k ? col.b : col.a; ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2); ctx.fill(); });
+      ctx.globalAlpha = 1;
+    };
+    var step = function () {
+      nodes.forEach(function (p) { p.x += p.vx; p.y += p.vy; if (p.x < 0 || p.x > W) p.vx *= -1; if (p.y < 0 || p.y > H) p.vy *= -1; });
+      draw(); requestAnimationFrame(step);
+    };
+    resize(); window.addEventListener('resize', resize);
+    window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', function () { col = colors(); });
+    window.addEventListener('idata-tema', function () { col = colors(); if (reduce) draw(); });
+    if (reduce) draw(); else requestAnimationFrame(step);
+  })();
+</script>

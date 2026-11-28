@@ -1,0 +1,32 @@
+---
+import Placeholder from './Placeholder.astro';
+interface Props { id: string; title: string; date: Date; summary: string; category: string; image?: string; imageAlt?: string; feature?: boolean }
+const { id, title, date, summary, category, image, imageAlt, feature = false } = Astro.props;
+const fmt = new Intl.DateTimeFormat('pt-BR', { day: '2-digit', month: 'long', year: 'numeric', timeZone: 'UTC' });
+---
+<article class={`news-card card ${feature ? 'feature' : ''}`}>
+  <a href={`/noticias/${id}/`} class="news-link" aria-label={title}></a>
+  <Placeholder label={feature ? 'Foto da notícia · 16:9' : 'Foto · 16:9'} src={image || undefined} alt={imageAlt} />
+  <div class="news-body">
+    <p class="news-meta"><span class="tag">{category}</span><time datetime={date.toISOString().slice(0,10)}>{fmt.format(date)}</time></p>
+    <h3>{title}</h3>
+    <p class="news-summary">{summary}</p>
+  </div>
+</article>
+<style>
+  .news-card { position: relative; display: grid; grid-template-rows: auto 1fr; overflow: hidden; transition: transform .2s ease, border-color .2s ease; }
+  .news-card:hover { transform: translateY(-3px); border-color: var(--green); }
+  .news-card :global(.ph) { border-radius: 0; border: 0; border-bottom: 1px solid var(--line); }
+  .news-link { position: absolute; inset: 0; z-index: 2; border-radius: var(--radius); }
+  .news-body { padding: 1.1rem 1.2rem 1.3rem; display: grid; gap: .6rem; align-content: start; }
+  .news-meta { display: flex; flex-wrap: wrap; gap: .4rem .8rem; align-items: center; font: 500 .75rem/1 var(--font-mono); color: var(--muted); }
+  .tag { background: var(--mint); color: var(--green-ink); padding: .3rem .55rem; border-radius: 999px; text-transform: uppercase; letter-spacing: .06em; }
+  .news-card h3 { font-size: 1.12rem; }
+  .news-summary { color: var(--muted); font-size: .95rem; }
+  .feature h3 { font-size: var(--step-2); }
+  @media (min-width: 900px) {
+    .feature { grid-column: span 2; grid-template-columns: 1.25fr 1fr; grid-template-rows: none; }
+    .feature :global(.ph) { border-bottom: 0; border-right: 1px solid var(--line); height: 100%; }
+    .feature .news-body { padding: 1.6rem; align-content: center; }
+  }
+</style>

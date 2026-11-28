@@ -1,0 +1,8 @@
+[
+  { "area": "Agricultura e Silvicultura", "lideres": ["Luiz Alexandre Peternelli / DET", "Lucas de Paula Corrêdo / DAA"], "icone": "folha" },
+  { "area": "Animal", "lideres": ["Érica Beatriz Schultz / DZO", "Renata Veroneze / DZO"], "icone": "animal" },
+  { "area": "Abióticas", "lideres": ["Domingos Sárvio Magalhães Valente / DEA", "André Luiz Lopes de Faria / DGE"], "icone": "clima" },
+  { "area": "Biomédicas", "lideres": ["Sabrina de Azevedo Silveira / DPI", "Thiago Antônio de Oliveira Mendes / DBB"], "icone": "dna" },
+  { "area": "Ciência de dados", "lideres": ["Ricardo dos Santos Ferreira / DPI", "José Augusto Miranda Nacif / IEF"], "icone": "dados" },
+  { "area": "Transversal", "lideres": ["Cosme Damião Cruz / DBG", "Mario Luiz Chizzotti / DZO"], "icone": "rede" }
+]

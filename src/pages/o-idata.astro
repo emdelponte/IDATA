@@ -1,0 +1,31 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Placeholder from '../components/Placeholder.astro';
+---
+<Base title="O IDATA">
+  <PageHero title="O IDATA" eyebrow="Institucional" trail={[{ label: 'O IDATA' }]}
+    lead="Instituto de Inteligência Artificial e Computacional da Universidade Federal de Viçosa." />
+  <section class="section">
+    <div class="wrap split">
+      <div class="prose">
+        <p>O Instituto de Inteligência Artificial e Computacional (IDATA) da Universidade Federal de Viçosa (UFV) é órgão suplementar da UFV, vinculado à Pró-Reitoria de Pesquisa e Pós-Graduação, com função gerenciadora e executiva do programa institucional de desenvolvimento de pesquisas e serviços em análise de dados e metadados e de estudos fundamentados em inteligência artificial (IA) e inteligência computacional (IC), de abrangência multiusuária e multidisciplinar.</p>
+        <p>O cenário atual destaca a disponibilidade de um volume crescente de dados, provenientes de diversas fontes como bancos históricos, informações genômicas, dados climáticos e de solo, além da globalização das informações e da aquisição de novos dados, como imagens e espectros. Nesse contexto, o IDATA busca avançar no processamento de dados, na inteligência computacional e no aprendizado de máquina, visando à tomada de decisões e à otimização de recursos a partir de informações diversas.</p>
+        <p>O Instituto tem abrangência nacional e desenvolve produtos tecnológicos para diversos fins, divulga conhecimento científico e promove a capacitação de recursos humanos na área de inteligência computacional. Além disso, contribui para o desenvolvimento de tecnologias computacionais aplicáveis à ciência, especialmente na agricultura, utilizando metodologias avançadas de análise de dados para interpretar fenômenos bióticos e abióticos e otimizar recursos.</p>
+        <div class="quick">
+          <a class="btn" href="/historico/">Histórico</a>
+          <a class="btn ghost" href="/missao/">Missão e Visão</a>
+          <a class="btn ghost" href="https://idata.ufv.br/wp-content/uploads/2024/09/SEI_1296074_Resolucao_135.pdf">Regimento (PDF)</a>
+        </div>
+      </div>
+      <div class="stack">
+        <Placeholder label="Foto do prédio do IDATA · 4:3" ratio="4 / 3" />
+        <Placeholder label="Foto de atividade no instituto · 16:9" />
+      </div>
+    </div>
+  </section>
+</Base>
+<style>
+  .stack { display: grid; gap: 1rem; }
+  .quick { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: .5rem; }
+</style>

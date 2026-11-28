@@ -1,0 +1,38 @@
+---
+import Base from '../../layouts/Base.astro';
+import Placeholder from '../../components/Placeholder.astro';
+import { getCollection, render } from 'astro:content';
+
+export async function getStaticPaths() {
+  const noticias = await getCollection('noticias', ({ data }) => !data.draft);
+  return noticias.map((n) => ({ params: { slug: n.id }, props: { n } }));
+}
+const { n } = Astro.props;
+const { Content } = await render(n);
+const fmt = new Intl.DateTimeFormat('pt-BR', { day: '2-digit', month: 'long', year: 'numeric', timeZone: 'UTC' });
+---
+<Base title={n.data.title} description={n.data.summary}>
+  <article class="post">
+    <header class="wrap post-head">
+      <nav class="crumbs" aria-label="Você está em"><a href="/">Início</a><span aria-hidden="true">/</span><a href="/noticias/">Notícias</a></nav>
+      <p class="meta"><span class="tag">{n.data.category}</span><time datetime={n.data.date.toISOString().slice(0, 10)}>{fmt.format(n.data.date)}</time></p>
+      <h1>{n.data.title}</h1>
+      <p class="lead">{n.data.summary}</p>
+    </header>
+    <div class="wrap">
+      <Placeholder label="Foto principal da notícia · 21:9" ratio="21 / 9" src={n.data.image || undefined} alt={n.data.imageAlt} />
+    </div>
+    <div class="wrap body">
+      <div class="prose"><Content /></div>
+      <a class="link-arrow back" href="/noticias/">Voltar para notícias</a>
+    </div>
+  </article>
+</Base>
+<style>
+  .post-head { display: grid; gap: 1rem; padding-block: clamp(2rem, 5vw, 3.5rem) 2rem; max-width: 900px; }
+  .post-head h1 { font-size: var(--step-3); }
+  .meta { display: flex; gap: .8rem; align-items: center; font: 500 .78rem/1 var(--font-mono); color: var(--muted); }
+  .tag { background: var(--mint); color: var(--green-ink); padding: .3rem .55rem; border-radius: 999px; text-transform: uppercase; letter-spacing: .06em; }
+  .body { display: grid; gap: 2rem; padding-block: 2.5rem 1rem; }
+  .prose :global(em) { color: var(--muted); }
+</style>

@@ -1,0 +1,25 @@
+{
+  "nome": "IDATA",
+  "nomeCompleto": "Instituto de Inteligência Artificial e Computacional da UFV",
+  "telefone": "(31) 3612-2314",
+  "email": "idata@ufv.br",
+  "endereco": "Avenida P.H. Rolfs, s/n, Campus Viçosa, Viçosa/MG, CEP 36570-900 (ao lado da Agência do Banco do Brasil)",
+  "regimento": "https://idata.ufv.br/wp-content/uploads/2024/09/SEI_1296074_Resolucao_135.pdf",
+  "redes": [
+    {
+      "nome": "Instagram",
+      "rotulo": "@idataufv",
+      "url": "https://www.instagram.com/idataufv/"
+    },
+    {
+      "nome": "LinkedIn",
+      "rotulo": "IDATA UFV",
+      "url": "https://www.linkedin.com/in/idata-ufv-0a535b326"
+    },
+    {
+      "nome": "YouTube",
+      "rotulo": "@idataUFV",
+      "url": "https://www.youtube.com/@idataUFV"
+    }
+  ]
+}

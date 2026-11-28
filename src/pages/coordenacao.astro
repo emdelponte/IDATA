@@ -1,0 +1,52 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Placeholder from '../components/Placeholder.astro';
+import areas from '../data/areas.json';
+---
+<Base title="Coordenação">
+  <PageHero title="Coordenação" eyebrow="O IDATA" trail={[{ label: "O IDATA", href: "/o-idata/" }, { label: "Coordenação" }]} />
+  <section class="section">
+    <div class="wrap">
+      <article class="director card">
+        <Placeholder label="Retrato do diretor · 1:1" ratio="1 / 1" />
+        <div class="prose">
+          <p class="eyebrow">Diretor</p>
+          <h2>Kaio Olimpio das Graças Dias</h2>
+          <p class="contact">kaio.o.dias@ufv.br · (31) 3612-5003</p>
+          <p>Graduado em Agronomia pela Universidade Federal de Lavras (2010), com mestrado (2013) e doutorado (2016) em Genética e Melhoramento de Plantas pela mesma instituição. Fez pós-doutorado (2017–2021) em Genética Estatística na ESALQ/USP e, em 2018, foi pesquisador visitante na Biostatistics Unit da University of Hohenheim, na Alemanha. É professor adjunto da UFV.</p>
+          <p>Atua em genética quantitativa, genética estatística, genética de poliploides, interação genótipos × ambientes, modelos lineares mistos e inferência bayesiana, com aplicações no melhoramento de plantas. Coordenou o desenvolvimento dos pacotes ProbBreed e GenComp.</p>
+          <a class="link-arrow" href="https://lab-qgsl-ufv.vercel.app/">Site do laboratório</a>
+        </div>
+      </article>
+
+      <div class="section-head" style="margin-top:3.5rem">
+        <div><p class="eyebrow">Pesquisa</p><h2>Líderes das áreas de pesquisa</h2></div>
+      </div>
+      <div class="table-wrap card">
+        <table>
+          <thead><tr><th>Área</th><th>IDATA</th><th>Associados</th></tr></thead>
+          <tbody>
+            {areas.map((a) => (<tr><th scope="row">{a.area}</th><td>{a.lideres[0]}</td><td>{a.lideres[1]}</td></tr>))}
+          </tbody>
+        </table>
+      </div>
+
+      <p class="exdir"><span class="eyebrow">Histórico de diretores</span> Leonardo Bhering (2024–2026)</p>
+    </div>
+  </section>
+</Base>
+<style>
+  .director { display: grid; grid-template-columns: minmax(0, 280px) 1fr; gap: clamp(1.25rem, 4vw, 2.5rem); padding: clamp(1.25rem, 3vw, 2rem); align-items: start; }
+  .director > * { min-width: 0; }
+  .contact { font: 500 .85rem/1.4 var(--font-mono); color: var(--green-ink); }
+  @media (max-width: 700px) { .director { grid-template-columns: 1fr; } .director :global(.ph) { max-width: 240px; } }
+  .table-wrap { overflow-x: auto; box-shadow: none; }
+  table { width: 100%; border-collapse: collapse; min-width: 560px; }
+  th, td { text-align: left; padding: .85rem 1.1rem; border-bottom: 1px solid var(--line); vertical-align: top; }
+  thead th { font: 600 .75rem/1 var(--font-mono); text-transform: uppercase; letter-spacing: .08em; color: var(--green-ink); background: var(--mint); }
+  tbody th { font-family: var(--font-display); font-weight: 600; }
+  tbody tr:last-child > * { border-bottom: 0; }
+  tbody tr:hover { background: color-mix(in srgb, var(--mint) 50%, transparent); }
+  .exdir { margin-top: 1.5rem; color: var(--muted); display: flex; gap: .8rem; align-items: center; flex-wrap: wrap; }
+</style>

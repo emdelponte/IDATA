@@ -1,0 +1,15 @@
+---
+interface Props { title: string; eyebrow?: string; lead?: string; trail?: { label: string; href?: string }[] }
+const { title, eyebrow, lead, trail = [] } = Astro.props;
+---
+<section class="page-hero">
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Você está em">
+      <a href="/">Início</a>
+      {trail.map((t) => (<><span aria-hidden="true">/</span>{t.href ? <a href={t.href}>{t.label}</a> : <span>{t.label}</span>}</>))}
+    </nav>
+    {eyebrow && <p class="eyebrow">{eyebrow}</p>}
+    <h1>{title}</h1>
+    {lead && <p class="lead" style="max-width:62ch">{lead}</p>}
+  </div>
+</section>

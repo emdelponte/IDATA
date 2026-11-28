@@ -1,0 +1,77 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import equipe from '../data/equipe.json';
+const unidades = [...new Set(equipe.map((p) => p.unidade))].sort((a, b) => a.localeCompare(b, 'pt'));
+const iniciais = (n: string) => n.split(' ').filter((w) => w.length > 2).slice(0, 2).map((w) => w[0]).join('');
+---
+<Base title="Pesquisadores">
+  <PageHero title="Pesquisadores" eyebrow="Pessoas" trail={[{ label: "Pesquisadores" }]}
+    lead={`${equipe.length} pesquisadores, técnicos e servidores de ${unidades.length} unidades da UFV.`} />
+  <section class="section">
+    <div class="wrap">
+      <div class="filters">
+        <label class="search">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          <span class="sr">Buscar por nome</span>
+          <input id="busca-equipe" type="search" placeholder="Buscar por nome ou departamento" autocomplete="off" />
+        </label>
+        <select id="filtro-unidade" aria-label="Filtrar por unidade">
+          <option value="">Todas as unidades</option>
+          {unidades.map((u) => <option value={u}>{u}</option>)}
+        </select>
+        <span class="count" aria-live="polite"><b id="equipe-total">{equipe.length}</b> pessoas</span>
+      </div>
+      <ul class="people">
+        {equipe.map((p) => (
+          <li class="person card" data-nome={p.nome.toLowerCase()} data-unidade={p.unidade}>
+            {p.foto ? <img class="avatar" src={p.foto} alt="" /> : <span class="avatar" aria-hidden="true">{iniciais(p.nome)}</span>}
+            <div>
+              <h3>{p.nome}</h3>
+              <p class="unit">{p.unidade}</p>
+              <p class="mail">{p.email}</p>
+            </div>
+          </li>
+        ))}
+      </ul>
+      <p class="empty" hidden>Ninguém encontrado com esse filtro.</p>
+    </div>
+  </section>
+</Base>
+<style>
+  .filters { display: flex; flex-wrap: wrap; gap: .75rem; align-items: center; margin-bottom: 1.5rem; }
+  .search { flex: 1 1 280px; display: flex; align-items: center; gap: .5rem; padding: 0 .9rem; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); color: var(--muted); }
+  .search:focus-within { border-color: var(--green); }
+  .search input { flex: 1; min-width: 0; border: 0; background: none; padding: .75rem 0; font: inherit; color: var(--ink); outline: none; }
+  select { flex: 0 1 300px; min-width: 0; padding: .75rem .9rem; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); font: inherit; }
+  .count { color: var(--muted); font-size: .9rem; font-variant-numeric: tabular-nums; }
+  .people { list-style: none; margin: 0; padding: 0; display: grid; gap: 1rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); }
+  .person { display: flex; gap: 1rem; align-items: center; padding: 1rem 1.1rem; box-shadow: none; transition: border-color .2s; }
+  .person:hover { border-color: var(--green); }
+  .person > div { min-width: 0; }
+  .avatar { flex: none; width: 52px; height: 52px; border-radius: 14px; display: grid; place-items: center; object-fit: cover; font: 700 1rem/1 var(--font-display); color: var(--green-ink); background: repeating-linear-gradient(135deg, var(--mint) 0 6px, var(--mint-2) 6px 7px); border: 1px dashed color-mix(in srgb, var(--green) 45%, transparent); }
+  .person h3 { font-size: 1rem; }
+  .unit { color: var(--muted); font-size: .86rem; line-height: 1.35; }
+  .mail { font: 500 .78rem/1.4 var(--font-mono); color: var(--green-ink); overflow-wrap: anywhere; }
+  .empty { color: var(--muted); padding: 2rem 0; }
+</style>
+<script is:inline>
+  (function () {
+    var q = document.getElementById('busca-equipe');
+    var u = document.getElementById('filtro-unidade');
+    if (!q || !u) return;
+    var items = document.querySelectorAll('.person');
+    var total = document.getElementById('equipe-total');
+    var empty = document.querySelector('.empty');
+    var norm = function (s) { return s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase(); };
+    var run = function () {
+      var t = norm(q.value.trim()), un = u.value, n = 0;
+      items.forEach(function (li) {
+        var ok = (!un || li.dataset.unidade === un) && (!t || norm(li.dataset.nome + ' ' + li.dataset.unidade).indexOf(t) > -1);
+        li.hidden = !ok; if (ok) n++;
+      });
+      total.textContent = n; empty.hidden = n > 0;
+    };
+    q.addEventListener('input', run); u.addEventListener('change', run);
+  })();
+</script>
