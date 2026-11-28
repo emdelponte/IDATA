@@ -1,10 +1,11 @@
 ---
-title: "Pesquisador vinculado ao IDATA publica livro sobre análise e visualização de dados em estudos fitopatológicos"
+title: Pesquisador vinculado ao IDATA publica livro sobre análise e visualização de dados em estudos fitopatológicos
 date: 2026-11-04
-summary: "Obra gratuita trata a análise de dados como parte do processo científico, com análises reprodutíveis em R."
 category: Publicações
-image: ""
-imageAlt: "Capa do livro"
+summary: Obra gratuita trata a análise de dados como parte do processo científico, com análises reprodutíveis em R.
+image: https://emdelponte.github.io/analise-dados-fitopatologia/cover-a4.png
+imageAlt: Capa do livro
+draft: false
 ---
 
 O IDATA divulga a publicação do segundo livro do Prof. Emerson Del Ponte, membro do Instituto e professor do Departamento de Fitopatologia da UFV. Assim como o primeiro, o livro é disponibilizado gratuitamente, em consonância com a filosofia de ciência e educação abertas.
