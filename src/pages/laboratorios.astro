@@ -2,7 +2,8 @@
 import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
 import Placeholder from '../components/Placeholder.astro';
-import labs from '../data/laboratorios.json';
+import labsData from '../data/laboratorios.json';
+const labs = labsData as { sigla: string; nome: string; url?: string; imagem?: string; imagemAlt?: string }[];
 ---
 <Base title="Laboratórios Associados">
   <PageHero title="Laboratórios Associados" eyebrow="Rede" trail={[{ label: 'Laboratórios' }]}
@@ -11,7 +12,7 @@ import labs from '../data/laboratorios.json';
     <div class="wrap grid grid-3">
       {labs.map((l) => (
         <a class="lab card" href={l.url || undefined}>
-          <Placeholder label="Logo ou foto do laboratório · 16:9" />
+          <Placeholder label="Logo ou foto do laboratório · 16:9" src={l.imagem || undefined} alt={l.imagemAlt || l.nome} />
           <div class="lab-body">
             <strong>{l.sigla}</strong>
             <span>{l.nome}</span>
@@ -26,6 +27,8 @@ import labs from '../data/laboratorios.json';
   .lab { display: grid; overflow: hidden; text-decoration: none; color: var(--ink); transition: transform .2s, border-color .2s; }
   .lab[href]:hover { transform: translateY(-3px); border-color: var(--green); }
   .lab :global(.ph) { border-radius: 0; border: 0; border-bottom: 1px solid var(--line); }
+  /* Logos inteiros, sem corte, sobre fundo branco (a maioria dos logos é feita para fundo claro) */
+  .lab :global(.ph img) { object-fit: contain; padding: 1rem 1.5rem; background: #fff; }
   .lab-body { padding: 1.1rem 1.2rem 1.3rem; display: grid; gap: .3rem; }
   .lab-body strong { font: 700 1.3rem/1.1 var(--font-display); color: var(--green-ink); }
   .lab-body span { color: var(--muted); }

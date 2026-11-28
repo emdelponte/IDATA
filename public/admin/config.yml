@@ -162,6 +162,8 @@ collections:
               - { name: sigla, label: Sigla, widget: string }
               - { name: nome, label: Nome, widget: string }
               - { name: url, label: Site, widget: string, required: false }
+              - { name: imagem, label: "Logo ou foto (16:9)", widget: image, required: false }
+              - { name: imagemAlt, label: Descrição da imagem (acessibilidade), widget: string, required: false }
       - name: areas
         label: Áreas de pesquisa
         file: src/data/areas.json
