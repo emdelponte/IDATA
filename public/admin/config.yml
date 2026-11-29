@@ -187,6 +187,10 @@ collections:
           - { name: email, label: E-mail, widget: string }
           - { name: endereco, label: Endereço, widget: text }
           - { name: regimento, label: Link do Regimento (PDF), widget: string }
+          - { name: contatoImagem, label: "Contatos: foto ou mapa (4:3)", widget: image, required: false }
+          - { name: contatoImagemAlt, label: "Contatos: descrição da imagem", widget: string, required: false }
+          - { name: mapaLink, label: "Contatos: link do mapa (ex. Google Maps)", widget: string, required: false }
+          - { name: contatoNota, label: "Contatos: texto abaixo da imagem", widget: text, required: false }
           - name: redes
             label: Redes sociais
             widget: list
