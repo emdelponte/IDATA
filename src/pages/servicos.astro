@@ -1,11 +1,13 @@
 ---
 import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
+import Placeholder from '../components/Placeholder.astro';
 import { getEntry, render } from 'astro:content';
 const p = (await getEntry('paginas', 'servicos'))!;
 const d = p.data as any;
 const { Content } = await render(p);
-const servicos: { titulo: string; descricao: string }[] = d.servicos ?? [];
+const servicos: { titulo: string; itens?: string[]; descricao?: string }[] = d.servicos ?? [];
+const recursos: string[] = d.infraRecursos ?? [];
 ---
 <Base title={d.title}>
   <PageHero title={d.title} eyebrow="Serviços" trail={[{ label: 'Serviços' }]} lead={d.lead} />
@@ -13,21 +15,63 @@ const servicos: { titulo: string; descricao: string }[] = d.servicos ?? [];
     <div class="wrap">
       {d.aviso && <p class="note">{d.aviso}</p>}
       <div class="prose intro"><Content /></div>
-      <div class="grid grid-2">
+      <div class="svc-grid">
         {servicos.map((s) => (
           <article class="svc card">
-            <span class="num" aria-hidden="true"></span>
-            <div><h3>{s.titulo}</h3><p>{s.descricao}</p></div>
+            <h3><span class="num" aria-hidden="true"></span>{s.titulo}</h3>
+            {s.descricao && <p class="desc">{s.descricao}</p>}
+            {s.itens && s.itens.length > 0 && <ul>{s.itens.map((i) => <li>{i}</li>)}</ul>}
           </article>
         ))}
       </div>
     </div>
   </section>
+
+  {(d.infraTitulo || recursos.length > 0) && (
+    <section class="section infra">
+      <div class="wrap split">
+        <div class="prose">
+          <p class="eyebrow">Diferenciais tecnológicos</p>
+          <h2>{d.infraTitulo}</h2>
+          {d.infraTexto && <p>{d.infraTexto}</p>}
+          {recursos.length > 0 && <ul class="specs">{recursos.map((r) => <li>{r}</li>)}</ul>}
+        </div>
+        <Placeholder label="Foto do servidor DGX A100 · 4:3" ratio="4 / 3" src={d.infraImagem || undefined} alt={d.infraTitulo} />
+      </div>
+    </section>
+  )}
+
+  {d.parceriaTexto && (
+    <section class="section">
+      <div class="wrap">
+        <div class="cta card">
+          <div>
+            <p class="eyebrow">Parcerias</p>
+            <h2>{d.parceriaTitulo}</h2>
+            <p class="lead">{d.parceriaTexto}</p>
+            {d.parceriaEmail && <p class="mail">{d.parceriaEmail}</p>}
+          </div>
+          {d.parceriaLink && <a class="btn" href={d.parceriaLink}>Site do NIT.UFV</a>}
+        </div>
+      </div>
+    </section>
+  )}
 </Base>
 <style>
   .note { font: 500 .82rem/1.4 var(--font-mono); color: var(--muted); background: var(--mint); padding: .7rem 1rem; border-radius: 10px; margin-bottom: 1.5rem; }
-  .intro:not(:empty) { margin-bottom: 1.5rem; }
-  .svc { padding: 1.4rem; display: flex; gap: 1.1rem; align-items: start; box-shadow: none; }
-  .svc p { color: var(--muted); margin-top: .35rem; }
-  .num { flex: none; width: 12px; height: 12px; margin-top: .45rem; border-radius: 3px; background: var(--lime); transform: rotate(45deg); }
+  .intro:not(:empty) { margin-bottom: 2rem; }
+  .svc-grid { display: grid; gap: 1.25rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); }
+  .svc { padding: 1.4rem 1.5rem; display: grid; gap: .8rem; align-content: start; box-shadow: none; transition: border-color .2s; }
+  .svc:hover { border-color: var(--green); }
+  .svc h3 { display: flex; gap: .7rem; align-items: baseline; }
+  .num { flex: none; width: 11px; height: 11px; border-radius: 3px; background: var(--lime); transform: rotate(45deg) translateY(-1px); }
+  .desc { color: var(--muted); }
+  .svc ul { margin: 0; padding-left: 1.1rem; display: grid; gap: .35rem; color: var(--muted); font-size: .94rem; }
+  .svc li::marker { color: var(--green); }
+  .infra { background: var(--surface); border-block: 1px solid var(--line); }
+  .specs { list-style: none; padding: 0; display: grid; gap: .5rem; }
+  .specs li { padding: .65rem .9rem; border-radius: 10px; background: var(--mint); font: 500 .9rem/1.4 var(--font-mono); color: var(--ink); }
+  .cta { display: flex; flex-wrap: wrap; gap: 1.5rem 3rem; align-items: center; justify-content: space-between; padding: clamp(1.5rem, 4vw, 2.5rem); background: linear-gradient(120deg, var(--mint), var(--surface) 70%); }
+  .cta > div { display: grid; gap: .7rem; max-width: 62ch; }
+  .mail { font: 600 1rem/1.4 var(--font-mono); color: var(--green-ink); }
 </style>
