@@ -23,8 +23,9 @@ import site from '../data/site.json';
         </div>
       </div>
       <div class="grid">
-        <Placeholder label="Mapa estático ou foto da localização · 4:3" ratio="4 / 3" />
-        <p class="hint">Formulário de contato: num site estático, pode ser ligado a um serviço como Formspree sem precisar de servidor.</p>
+        <Placeholder label="Mapa estático ou foto da localização · 4:3" ratio="4 / 3" src={(site as any).contatoImagem || undefined} alt={(site as any).contatoImagemAlt} />
+        {(site as any).mapaLink && <a class="link-arrow" href={(site as any).mapaLink}>Ver no mapa</a>}
+        {(site as any).contatoNota && <p class="hint">{(site as any).contatoNota}</p>}
       </div>
     </div>
   </section>
