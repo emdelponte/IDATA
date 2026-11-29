@@ -1,8 +1,8 @@
 ---
 title: O IDATA
-lead: "Instituto de Inteligência Artificial e Computacional da Universidade Federal de Viçosa."
-imagem1: ""
-imagem2: ""
+lead: Instituto de Inteligência Artificial e Computacional da Universidade Federal de Viçosa.
+imagem1: /images/noticias/Idata1.webp
+imagem2: /images/noticias/hugo.jpg
 ---
 
 O Instituto de Inteligência Artificial e Computacional (IDATA) da Universidade Federal de Viçosa (UFV) é órgão suplementar da UFV, vinculado à Pró-Reitoria de Pesquisa e Pós-Graduação, com função gerenciadora e executiva do programa institucional de desenvolvimento de pesquisas e serviços em análise de dados e metadados e de estudos fundamentados em inteligência artificial (IA) e inteligência computacional (IC), de abrangência multiusuária e multidisciplinar.
