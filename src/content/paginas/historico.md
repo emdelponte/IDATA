@@ -22,6 +22,6 @@ marcos:
     texto: O Prof. Kaio Olimpio das Graças Dias assume a direção do Instituto.
 exDiretores:
   - Leonardo Bhering (2024–2026)
-imagem1: /images/noticias/Idata1.webp
-imagem2: ''
+imagem1: /images/noticias/1764341180.jpg
+imagem2: /images/noticias/1734701516.png
 ---
