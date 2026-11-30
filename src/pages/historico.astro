@@ -6,7 +6,6 @@ import { getEntry } from 'astro:content';
 const p = (await getEntry('paginas', 'historico'))!;
 const d = p.data as any;
 const marcos: { quando: string; titulo: string; texto: string }[] = d.marcos ?? [];
-const ex: string[] = d.exDiretores ?? [];
 ---
 <Base title={d.title}>
   <PageHero title={d.title} eyebrow="Institucional" trail={[{ label: 'O IDATA', href: '/o-idata/' }, { label: d.title }]} lead={d.lead} />
@@ -24,12 +23,6 @@ const ex: string[] = d.exDiretores ?? [];
       <div class="stack">
         <Placeholder label="Foto histórica da obra · 4:3" ratio="4 / 3" src={d.imagem1 || undefined} />
         <Placeholder label="Foto da inauguração · 4:3" ratio="4 / 3" src={d.imagem2 || undefined} />
-        {ex.length > 0 && (
-          <div class="card exdir">
-            <p class="eyebrow">Ex-diretores</p>
-            {ex.map((e) => <p>{e}</p>)}
-          </div>
-        )}
       </div>
     </div>
   </section>
@@ -42,5 +35,4 @@ const ex: string[] = d.exDiretores ?? [];
   .when { font: 600 .78rem/1 var(--font-mono); color: var(--green-ink); letter-spacing: .06em; }
   .timeline p { color: var(--muted); max-width: 62ch; }
   .stack { display: grid; gap: 1rem; }
-  .exdir { padding: 1.1rem 1.2rem; display: grid; gap: .4rem; box-shadow: none; }
 </style>
