@@ -1,0 +1,22 @@
+---
+// Cartão de perfil com foto à esquerda (usado em Coordenação e Secretaria).
+import Placeholder from './Placeholder.astro';
+interface Props { cargo?: string; nome: string; email?: string; telefone?: string; foto?: string; site?: string; siteRotulo?: string; rotuloFoto?: string }
+const { cargo, nome, email, telefone, foto, site, siteRotulo = 'Site', rotuloFoto = 'Retrato · 1:1' } = Astro.props;
+---
+<article class="perfil card">
+  <Placeholder label={rotuloFoto} ratio="1 / 1" src={foto || undefined} alt={nome} />
+  <div class="prose">
+    {cargo && <p class="eyebrow">{cargo}</p>}
+    <h2>{nome}</h2>
+    {(email || telefone) && <p class="contact">{[email, telefone].filter(Boolean).join(' · ')}</p>}
+    <slot />
+    {site && <a class="link-arrow" href={site}>{siteRotulo}</a>}
+  </div>
+</article>
+<style>
+  .perfil { display: grid; grid-template-columns: minmax(0, 280px) 1fr; gap: clamp(1.25rem, 4vw, 2.5rem); padding: clamp(1.25rem, 3vw, 2rem); align-items: start; }
+  .perfil > * { min-width: 0; }
+  .contact { font: 500 .85rem/1.4 var(--font-mono); color: var(--green-ink); overflow-wrap: anywhere; }
+  @media (max-width: 700px) { .perfil { grid-template-columns: 1fr; } .perfil :global(.ph) { max-width: 240px; } }
+</style>

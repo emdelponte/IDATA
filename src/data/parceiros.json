@@ -1,0 +1,18 @@
+[
+  {
+    "sigla": "Embrapa",
+    "nome": "Empresa Brasileira de Pesquisa Agropecuária",
+    "url": "https://www.embrapa.br/",
+    "imagem": "",
+    "imagemAlt": "Logo da Embrapa",
+    "descricao": ""
+  },
+  {
+    "sigla": "IMA",
+    "nome": "Instituto Mineiro de Agropecuária",
+    "url": "https://www.ima.mg.gov.br/",
+    "imagem": "",
+    "imagemAlt": "Logo do IMA",
+    "descricao": ""
+  }
+]
