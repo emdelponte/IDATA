@@ -5,6 +5,9 @@ category: Eventos
 summary: Dois dias de palestras online com audiência em 8 países e uma sessão de banners presencial no 3º andar do IDATA.
 image: /images/noticias/3semanaia-geral.jpg
 imageAlt: Sessão de banners da 3ª Semana de IA no IDATA
+galeria:
+  - imagem: /images/noticias/3semanaia-1.jpg
+    legenda: ''
 draft: false
 ---
 
