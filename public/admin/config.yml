@@ -97,7 +97,6 @@ collections:
               - { name: quando, label: "Quando (ano ou data)", widget: string }
               - { name: titulo, label: Título, widget: string }
               - { name: texto, label: Texto, widget: text }
-          - { name: exDiretores, label: Ex-diretores, widget: list, required: false }
           - { name: imagem1, label: Foto 1 (4:3), widget: image, required: false }
           - { name: imagem2, label: Foto 2 (4:3), widget: image, required: false }
       - name: missao
