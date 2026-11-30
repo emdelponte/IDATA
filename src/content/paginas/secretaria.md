@@ -5,7 +5,7 @@ nome: Joana Oliveira da Fonseca
 funcao: Assistente em Administração
 email: joana.o.fonseca@ufv.br
 telefone: (31) 3612-2314
-foto: ''
+foto: /images/noticias/WhatsApp Image 2026-11-30 at 16.12.03.jpeg
 horario: ''
 ---
 
