@@ -1,15 +1,60 @@
 [
-  { "label": "Início", "href": "/" },
-  { "label": "O IDATA", "href": "/o-idata/", "children": [
-    { "label": "O IDATA", "href": "/o-idata/" },
-    { "label": "Histórico", "href": "/historico/" },
-    { "label": "Missão e Visão", "href": "/missao/" },
-    { "label": "Coordenação", "href": "/coordenacao/" },
-    { "label": "Regimento IDATA (PDF)", "href": "https://idata.ufv.br/wp-content/uploads/2024/09/SEI_1296074_Resolucao_135.pdf" }
-  ]},
-  { "label": "Pesquisadores", "href": "/pesquisadores/" },
-  { "label": "Serviços", "href": "/servicos/" },
-  { "label": "Laboratórios", "href": "/laboratorios/" },
-  { "label": "Notícias", "href": "/noticias/" },
-  { "label": "Contatos", "href": "/contatos/" }
+  {
+    "label": "Início",
+    "href": "/"
+  },
+  {
+    "label": "O IDATA",
+    "href": "/o-idata/",
+    "children": [
+      {
+        "label": "O IDATA",
+        "href": "/o-idata/"
+      },
+      {
+        "label": "Histórico",
+        "href": "/historico/"
+      },
+      {
+        "label": "Missão e Visão",
+        "href": "/missao/"
+      },
+      {
+        "label": "Coordenação",
+        "href": "/coordenacao/"
+      },
+      {
+        "label": "Secretaria",
+        "href": "/secretaria/"
+      },
+      {
+        "label": "Regimento IDATA (PDF)",
+        "href": "https://idata.ufv.br/wp-content/uploads/2024/09/SEI_1296074_Resolucao_135.pdf"
+      }
+    ]
+  },
+  {
+    "label": "Pesquisadores",
+    "href": "/pesquisadores/"
+  },
+  {
+    "label": "Serviços",
+    "href": "/servicos/"
+  },
+  {
+    "label": "Laboratórios",
+    "href": "/laboratorios/"
+  },
+  {
+    "label": "Parceiros",
+    "href": "/parceiros/"
+  },
+  {
+    "label": "Notícias",
+    "href": "/noticias/"
+  },
+  {
+    "label": "Contatos",
+    "href": "/contatos/"
+  }
 ]

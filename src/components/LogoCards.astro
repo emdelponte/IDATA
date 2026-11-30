@@ -1,0 +1,34 @@
+---
+// Grade de cartões estreitos com logo/foto 16:9 (usada em Laboratórios e Parceiros).
+import Placeholder from './Placeholder.astro';
+interface Item { sigla?: string; nome: string; url?: string; imagem?: string; imagemAlt?: string; descricao?: string }
+interface Props { itens: Item[]; rotulo: string }
+const { itens, rotulo } = Astro.props;
+const host = (u?: string) => { try { return u ? new URL(u).hostname : ''; } catch { return u ?? ''; } };
+---
+<div class="logo-grid">
+  {itens.map((l) => (
+    <a class="logo-card card" href={l.url || undefined}>
+      <Placeholder label={rotulo} ratio="16 / 9" src={l.imagem || undefined} alt={l.imagemAlt || l.nome} />
+      <div class="logo-body">
+        <strong>{l.sigla || l.nome}</strong>
+        {l.sigla && <span>{l.nome}</span>}
+        {l.descricao && <span>{l.descricao}</span>}
+        <em>{l.url ? host(l.url) : 'Site em breve'}</em>
+      </div>
+    </a>
+  ))}
+</div>
+<style>
+  .logo-grid { display: grid; gap: 1.25rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 200px), 1fr)); }
+  .logo-card { display: grid; grid-template-rows: auto 1fr; overflow: hidden; text-decoration: none; color: var(--ink); transition: transform .2s, border-color .2s; }
+  .logo-card[href]:hover { transform: translateY(-3px); border-color: var(--green); }
+  .logo-card :global(.ph) { border-radius: 0; border: 0; border-bottom: 1px solid var(--line); }
+  .logo-card :global(.ph > span) { font-size: .7rem; padding: .3rem .6rem; }
+  /* Logos inteiros, sem corte, sobre fundo branco (a maioria dos logos é feita para fundo claro) */
+  .logo-card :global(.ph img) { object-fit: contain; padding: .7rem .9rem; background: #fff; }
+  .logo-body { padding: .9rem 1rem 1.1rem; display: grid; gap: .3rem; align-content: start; }
+  .logo-body strong { font: 700 1.1rem/1.15 var(--font-display); color: var(--green-ink); }
+  .logo-body span { color: var(--muted); font-size: .88rem; line-height: 1.4; }
+  .logo-body em { font: 500 .75rem/1.3 var(--font-mono); font-style: normal; color: var(--muted); margin-top: .3rem; }
+</style>

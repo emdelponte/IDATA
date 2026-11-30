@@ -59,7 +59,7 @@ const router = `
     if (!document.querySelector('.route[data-route="' + r + '"]')) r = 'inicio';
     routes.forEach(function (s) { s.hidden = s.dataset.route !== r; });
     var top = r.indexOf('n-') === 0 ? 'noticias' : r;
-    var groups = { historico: 'o-idata', missao: 'o-idata', coordenacao: 'o-idata' };
+    var groups = { historico: 'o-idata', missao: 'o-idata', coordenacao: 'o-idata', secretaria: 'o-idata' };
     document.querySelectorAll('.main-nav > ul > li > a').forEach(function (a) {
       var h = a.getAttribute('href').slice(1);
       var on = h === top || h === groups[top];

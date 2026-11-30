@@ -26,8 +26,17 @@ collections:
       - { name: date, label: Data, widget: datetime, time_format: false, date_format: "DD/MM/YYYY", format: "YYYY-MM-DD" }
       - { name: category, label: Categoria, widget: select, options: [Informativo, Eventos, Parcerias, Publicações, Editais], default: Informativo }
       - { name: summary, label: Resumo (aparece nos cartões), widget: text }
-      - { name: image, label: Foto principal, widget: image, required: false }
+      - { name: image, label: "Foto principal (aparece à direita do texto; horizontal ou vertical)", widget: image, required: false }
       - { name: imageAlt, label: Descrição da foto (acessibilidade), widget: string, required: false }
+      - name: galeria
+        label: Mais fotos (galeria)
+        label_singular: Foto
+        widget: list
+        required: false
+        summary: "{{legenda}}"
+        fields:
+          - { name: imagem, label: Foto, widget: image }
+          - { name: legenda, label: Legenda (opcional), widget: string, required: false }
       - { name: draft, label: Rascunho (não publicar), widget: boolean, default: false }
       - { name: body, label: Texto, widget: markdown }
 
@@ -111,7 +120,29 @@ collections:
           - { name: diretorSite, label: Site, widget: string, required: false }
           - { name: diretorFoto, label: Foto (1:1), widget: image, required: false }
           - { name: body, label: Minicurrículo, widget: markdown }
-          - { name: exDiretores, label: Histórico de diretores, widget: list, required: false }
+          - name: exDiretores
+            label: Ex-diretores (galeria)
+            label_singular: Ex-diretor
+            widget: list
+            required: false
+            summary: "{{nome}} · {{periodo}}"
+            fields:
+              - { name: nome, label: Nome, widget: string }
+              - { name: periodo, label: "Período (ex. 2024–2026)", widget: string, required: false }
+              - { name: foto, label: Foto (1:1), widget: image, required: false }
+      - name: secretaria
+        label: Secretaria
+        file: src/content/paginas/secretaria.md
+        fields:
+          - { name: title, label: Título, widget: string }
+          - { name: cargo, label: Cargo, widget: string }
+          - { name: nome, label: Nome, widget: string }
+          - { name: funcao, label: Função, widget: string, required: false }
+          - { name: email, label: E-mail, widget: string, required: false }
+          - { name: telefone, label: Telefone, widget: string, required: false }
+          - { name: foto, label: Foto (1:1), widget: image, required: false }
+          - { name: horario, label: Horário de atendimento, widget: string, required: false }
+          - { name: body, label: Texto, widget: markdown, required: false }
       - name: servicos
         label: Serviços
         file: src/content/paginas/servicos.md
@@ -173,6 +204,24 @@ collections:
               - { name: url, label: Site, widget: string, required: false }
               - { name: imagem, label: "Logo ou foto (16:9)", widget: image, required: false }
               - { name: imagemAlt, label: Descrição da imagem (acessibilidade), widget: string, required: false }
+              - { name: descricao, label: Descrição curta, widget: text, required: false }
+      - name: parceiros
+        label: Parceiros
+        file: src/data/parceiros.json
+        fields:
+          - name: parceiros
+            label: Parceiros
+            label_singular: Parceiro
+            widget: list
+            root: true
+            summary: "{{sigla}} · {{nome}}"
+            fields:
+              - { name: sigla, label: Sigla, widget: string, required: false }
+              - { name: nome, label: Nome, widget: string }
+              - { name: url, label: Site, widget: string, required: false }
+              - { name: imagem, label: "Logo (16:9)", widget: image, required: false }
+              - { name: imagemAlt, label: Descrição do logo (acessibilidade), widget: string, required: false }
+              - { name: descricao, label: Descrição curta, widget: text, required: false }
       - name: areas
         label: Áreas de pesquisa
         file: src/data/areas.json

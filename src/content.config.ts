@@ -12,6 +12,8 @@ const noticias = defineCollection({
     category: z.string().default('Informativo'),
     image: z.string().optional(),
     imageAlt: z.string().optional(),
+    // Fotos extras, exibidas como galeria ao lado do texto.
+    galeria: z.array(z.object({ imagem: z.string(), legenda: z.string().optional() })).default([]),
     draft: z.boolean().default(false),
   }),
 });
