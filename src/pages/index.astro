@@ -47,9 +47,8 @@ const icons: Record<string, string> = {
             <a class={`slide ${i === 0 ? 'is-active' : ''}`} href={s.href} aria-hidden={i === 0 ? 'false' : 'true'} tabindex={i === 0 ? 0 : -1}>
               <Placeholder label={s.label} ratio="16 / 10" src={s.imagem || undefined} alt={s.title} />
               <div class="slide-cap">
-                <span class="eyebrow">{s.kicker}</span>
+                {s.kicker && <span class="eyebrow">{s.kicker}</span>}
                 <strong>{s.title}</strong>
-                <span>{s.text}</span>
               </div>
             </a>
           ))}
@@ -172,21 +171,24 @@ const icons: Record<string, string> = {
 <style>
   .hero { position: relative; overflow: hidden; background: radial-gradient(1200px 500px at 85% -10%, var(--mint-2), transparent 60%), linear-gradient(180deg, var(--mint) 0%, var(--bg) 85%); border-bottom: 1px solid var(--line); }
   .hero-net { position: absolute; inset: 0; width: 100%; height: 100%; opacity: .9; pointer-events: none; }
-  .hero-grid { position: relative; display: grid; grid-template-columns: 1.05fr 1fr; gap: clamp(2rem, 5vw, 4rem); align-items: center; padding-block: clamp(2.5rem, 6vw, 5rem) 2rem; }
+  .hero-grid { position: relative; display: grid; grid-template-columns: .75fr 1.25fr; gap: clamp(2rem, 5vw, 4rem); align-items: center; padding-block: clamp(2.5rem, 6vw, 5rem) 2rem; }
   .hero-grid > * { min-width: 0; }
   .hero-copy { display: grid; gap: 1.2rem; }
   .hl { color: var(--green-ink); background: linear-gradient(transparent 62%, color-mix(in srgb, var(--lime) 45%, transparent) 62%); padding-inline: .1em; }
   .hero-ctas { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: .4rem; }
 
   .carousel { position: relative; display: grid; gap: .8rem; }
-  .slides { position: relative; aspect-ratio: 16 / 10; max-width: 100%; border-radius: 20px; overflow: hidden; box-shadow: var(--shadow); background: var(--surface); }
-  .slide { position: absolute; inset: 0; opacity: 0; transform: scale(1.03); transition: opacity .7s ease, transform 1.2s ease; text-decoration: none; color: inherit; }
-  .slide.is-active { opacity: 1; transform: none; z-index: 1; }
-  .slide :global(.ph) { height: 100%; border-radius: 0; border: 0; }
+  /* Slides empilhados na mesma célula: foto em cima, título embaixo (sem cobrir a imagem). */
+  .slides { display: grid; border-radius: 20px; overflow: hidden; box-shadow: var(--shadow); background: var(--surface); border: 1px solid var(--line); }
+  .slide { grid-area: 1 / 1; display: grid; grid-template-rows: auto 1fr; opacity: 0; visibility: hidden; transition: opacity .7s ease, visibility .7s; text-decoration: none; color: inherit; }
+  .slide.is-active { opacity: 1; visibility: visible; z-index: 1; }
+  .slide :global(.ph) { border-radius: 0; border: 0; overflow: hidden; }
+  .slide :global(.ph img) { transition: transform 1.2s ease; transform: scale(1.03); }
+  .slide.is-active :global(.ph img) { transform: none; }
   .slide :global(.ph > span) { position: absolute; top: 1rem; left: 1rem; }
-  .slide-cap { position: absolute; left: 1rem; right: 1rem; bottom: 1rem; display: grid; gap: .25rem; padding: .9rem 1rem; border-radius: 12px; background: color-mix(in srgb, var(--surface) 90%, transparent); backdrop-filter: blur(8px); border: 1px solid var(--line); }
+  .slide-cap { display: grid; gap: .3rem; align-content: start; padding: .9rem 1.1rem 1rem; border-top: 1px solid var(--line); }
   .slide-cap strong { font: 600 1.1rem/1.25 var(--font-display); }
-  .slide-cap span:last-child { color: var(--muted); font-size: .9rem; }
+  .slide:hover .slide-cap strong { color: var(--green-ink); }
   .carousel-ui { display: flex; justify-content: space-between; align-items: center; }
   .dots { display: flex; gap: .4rem; }
   .dot { width: 28px; height: 6px; border-radius: 99px; border: 0; background: var(--line); cursor: pointer; padding: 0; position: relative; overflow: hidden; }
