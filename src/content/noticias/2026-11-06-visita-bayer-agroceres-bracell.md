@@ -3,15 +3,22 @@ title: IDATA recebe pesquisadores da Bayer, Agroceres e Bracell para debater o p
 date: 2026-11-06
 category: Parcerias
 summary: Ciclo de conversas sobre IA no melhoramento vegetal e na fitopatologia, com estudantes e pesquisadores do Instituto.
-image: /images/noticias/visita1.jpeg
+image: /images/noticias/visita1.jpg
 imageAlt: Pesquisadores reunidos no auditório do IDATA
+galeria:
+  - imagem: /images/noticias/visita2.jpg
+    legenda: ''
+  - imagem: /images/noticias/visita3.jpg
+    legenda: ''
+  - imagem: /images/noticias/visita4.jpg
+    legenda: ''
 draft: false
 ---
 
-O Instituto de Inteligência Artificial e Computacional da UFV (IDATA) recebeu pesquisadores do Grupo Bayer, da Agroceres e da Bracell para um ciclo de conversas e trocas técnicas sobre as aplicações da Inteligência Artificial nas pesquisas em melhoramento vegetal e fitopatologia.
+O Instituto de Inteligência Artificial e Computacional da UFV (IDATA) recebeu pesquisadores do Grupo Bayer, Agroceres e Bracell para um ciclo de conversas e trocas técnicas sobre as aplicações e avanços da Inteligência Artificial nas pesquisas em melhoramento vegetal e fitopatologia.
 
-Os visitantes foram recebidos pelo diretor do IDATA, Prof. Kaio Olimpio, e pelo Prof. Emerson Del Ponte, anfitriões do encontro, que contou com a participação de estudantes de graduação, pós-graduandos e pesquisadores vinculados ao Instituto.
+Os visitantes foram recebidos pelo Diretor do IDATA, Prof. Kaio Olimpio, e pelo Prof. Titular Emerson Del Ponte, anfitriões do encontro, que contou também com a participação ativa de estudantes de graduação, pós-graduandos e pesquisadores vinculados ao Instituto.
 
-O encontro discutiu como ciência de dados, modelos preditivos e visão computacional vêm transformando desde a seleção genética até a detecção, a quantificação e o manejo de doenças de plantas em larga escala.
+O encontro proporcionou um ambiente de integração para discutir como a ciência de dados, modelos preditivos e visão computacional vêm transformando desde a seleção genética até a detecção, quantificação e manejo de doenças de plantas em larga escala.
 
-*Texto resumido do original publicado em idata.ufv.br, usado aqui como conteúdo de exemplo do protótipo.*
+A interação reforça o compromisso do IDATA em conectar a formação acadêmica de ponta às demandas reais da indústria, fomentando discussões estratégicas que unem inovação metodológica, ciência de dados e o agronegócio de alta precisão.
