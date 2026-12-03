@@ -10,12 +10,67 @@ const noticias = (await getCollection('noticias', ({ data }) => !data.draft))
   <PageHero title="Notícias" eyebrow="Informativo" trail={[{ label: 'Notícias' }]}
     lead="Eventos, parcerias e publicações do IDATA." />
   <section class="section">
-    <div class="wrap grid list">
-      {noticias.map((n, i) => <NewsCard id={n.id} feature={i === 0} {...n.data} />)}
+    <div class="wrap">
+      <div class="vista-ctl" role="group" aria-label="Modo de exibição">
+        <button type="button" data-vista="lista" aria-pressed="true">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="4" width="6" height="5" rx="1"/><rect x="3" y="15" width="6" height="5" rx="1"/><path d="M13 6.5h8M13 17.5h8"/></svg>
+          Lista
+        </button>
+        <button type="button" data-vista="grade" aria-pressed="false">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+          Grade
+        </button>
+      </div>
+      <div class="noticias vista-lista" id="lista-noticias">
+        {noticias.map((n, i) => <NewsCard id={n.id} feature={i === 0} {...n.data} />)}
+      </div>
     </div>
   </section>
 </Base>
+<script is:inline>
+  (function () {
+    var box = document.getElementById('lista-noticias');
+    if (!box) return;
+    var btns = document.querySelectorAll('.vista-ctl button');
+    var aplicar = function (v) {
+      box.classList.toggle('vista-lista', v === 'lista');
+      box.classList.toggle('vista-grade', v === 'grade');
+      btns.forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.vista === v ? 'true' : 'false'); });
+    };
+    try { var salvo = localStorage.getItem('idata-noticias-vista'); if (salvo === 'grade') aplicar('grade'); } catch (e) {}
+    btns.forEach(function (b) {
+      b.addEventListener('click', function () {
+        aplicar(b.dataset.vista);
+        try { localStorage.setItem('idata-noticias-vista', b.dataset.vista); } catch (e) {}
+      });
+    });
+  })();
+</script>
 <style>
-  .list { grid-template-columns: repeat(3, 1fr); }
-  @media (max-width: 899px) { .list { grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); } }
+  .vista-ctl { display: flex; justify-content: flex-end; gap: .4rem; margin-bottom: 1.25rem; }
+  .vista-ctl button { display: inline-flex; align-items: center; gap: .45rem; padding: .5rem .9rem; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); color: var(--muted); font: 500 .85rem/1 var(--font-body, inherit); cursor: pointer; }
+  .vista-ctl button[aria-pressed="true"] { background: var(--mint); color: var(--green-ink); border-color: color-mix(in srgb, var(--green) 45%, transparent); }
+  .vista-ctl button:focus-visible { outline: 3px solid var(--green); outline-offset: 2px; }
+
+  .noticias { display: grid; gap: 1.25rem; }
+
+  /* Grade: três colunas, a primeira notícia em destaque */
+  .vista-grade { grid-template-columns: repeat(3, 1fr); }
+  @media (max-width: 899px) { .vista-grade { grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); } }
+
+  /* Lista: uma notícia por linha, foto pequena à esquerda */
+  .vista-lista { gap: 1rem; }
+  .vista-lista :global(.news-card.news-card) { grid-column: auto; grid-template-columns: 240px minmax(0, 1fr); grid-template-rows: none; }
+  .vista-lista :global(.news-card .ph) { height: auto; border-bottom: 0; border-right: 1px solid var(--line); align-self: stretch; }
+  .vista-lista :global(.news-card .news-body) { padding: 1rem 1.3rem; align-content: center; }
+  .vista-lista :global(.news-card h3) { font-size: 1.15rem; }
+  .vista-lista :global(.news-card .news-summary) { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  @media (max-width: 640px) {
+    .vista-lista :global(.news-card.news-card) { grid-template-columns: calc(100px + .75rem) minmax(0, 1fr); }
+    .vista-lista :global(.news-card .news-body) { padding: .75rem .9rem; gap: .4rem; }
+    .vista-lista :global(.news-card h3) { font-size: 1rem; }
+    .vista-lista :global(.news-card .news-summary) { display: none; }
+    .vista-lista :global(.news-card .ph > span) { display: none; }
+    .vista-lista :global(.news-card .ph.ph) { aspect-ratio: 1 / 1 !important; width: auto; align-self: start; margin: .75rem 0 .75rem .75rem; border: 0; border-radius: 10px; }
+  }
 </style>
