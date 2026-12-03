@@ -1,7 +1,7 @@
 ---
 title: 'GenomicLand: Pesquisadores do Idata lançam segunda versão de software aberto focado em predição e associação genômica'
 date: 2026-09-28
-category: Informativo
+category: Publicações
 summary: Construído inteiramente em linguagem R com interface interativa em Shiny, o software elimina a barreira das linhas de comando complexas e democratiza análises genéticas avançadas para pesquisadores, melhoristas e estudantes
 image: /images/noticias/genomicland.png
 imageAlt: Tela do software Genomicland
