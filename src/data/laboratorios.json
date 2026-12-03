@@ -4,69 +4,79 @@
     "nome": "Laboratório de Biometria",
     "url": "https://biometria.ufv.br/",
     "imagem": "/images/noticias/biometria.jpeg",
-    "imagemAlt": ""
+    "imagemAlt": "",
+    "descricao": ""
   },
   {
     "sigla": "Bioinformática",
     "nome": "Laboratório de Bioinformática",
     "url": "https://bioinformatica.ufv.br/",
     "imagem": "/images/noticias/genes.jpg",
-    "imagemAlt": ""
+    "imagemAlt": "",
+    "descricao": ""
   },
   {
     "sigla": "LICAE",
     "nome": "Laboratório de Inteligência Computacional e Aprendizado Estatístico",
     "url": "https://www.licae.ufv.br/",
     "imagem": "/images/noticias/licae.jpg",
-    "imagemAlt": ""
+    "imagemAlt": "",
+    "descricao": ""
   },
   {
     "sigla": "Cluster",
     "nome": "Cluster UFV",
     "url": "https://dct.ufv.br/",
-    "imagem": "",
-    "imagemAlt": ""
+    "imagem": "/images/noticias/datacenter.jpg",
+    "imagemAlt": "",
+    "descricao": ""
   },
   {
     "sigla": "DTI",
     "nome": "Diretoria de Tecnologia da Informação",
     "url": "https://www1.dti.ufv.br/",
-    "imagem": "",
-    "imagemAlt": ""
+    "imagem": "/images/noticias/dti_logo.png",
+    "imagemAlt": "",
+    "descricao": ""
   },
   {
     "sigla": "LAPEA",
     "nome": "Laboratório de Análises e Pesquisa em Estatística Aplicada",
     "url": "https://lapea.ufv.br/",
     "imagem": "",
-    "imagemAlt": ""
+    "imagemAlt": "",
+    "descricao": ""
   },
   {
     "sigla": "LADBio",
     "nome": "Laboratório de Agricultura Digital e Bioinformática",
     "url": "https://ladbio.ufv.br/",
     "imagem": "",
-    "imagemAlt": ""
+    "imagemAlt": "",
+    "descricao": ""
   },
   {
     "sigla": "LaBio",
     "nome": "Laboratório de Bioinformática (UFMG)",
     "url": "https://homepages.dcc.ufmg.br/~sabrinas/home.html",
     "imagem": "",
-    "imagemAlt": ""
+    "imagemAlt": "",
+    "descricao": ""
   },
   {
     "sigla": "LAB-GPMEEC",
     "nome": "Laboratório de Modelagem, Educação Estatística e Ciência de Dados",
     "url": "",
     "imagem": "",
-    "imagemAlt": ""
+    "imagemAlt": "",
+    "descricao": ""
   },
   {
     "sigla": "LabEpidemio",
     "nome": "Laboratório de Epidemiologia de Doenças de Plantas",
     "url": "",
     "imagem": "",
-    "imagemAlt": ""
+    "imagemAlt": "",
+    "descricao": ""
   }
 ]
