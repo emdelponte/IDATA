@@ -120,7 +120,9 @@ p { margin: 0; }
 
 /* Cabeçalho das páginas internas */
 .page-hero { background: linear-gradient(180deg, var(--mint) 0%, var(--bg) 100%); border-bottom: 1px solid var(--line); }
-.page-hero .wrap { padding-block: clamp(2.5rem, 5vw, 4rem); display: grid; gap: .9rem; }
+.page-hero .wrap { padding-block: clamp(2rem, 4vw, 3rem) clamp(1.5rem, 3vw, 2.25rem); display: grid; gap: .9rem; }
+/* Primeira seção logo abaixo do cabeçalho da página: espaço menor */
+.page-hero + .section { padding-top: clamp(1.5rem, 3vw, 2.25rem); }
 .crumbs { font: 500 .8rem/1 var(--font-mono); color: var(--muted); display: flex; gap: .5rem; flex-wrap: wrap; }
 .crumbs a { color: var(--muted); text-decoration: none; }
 .crumbs a:hover { color: var(--green-ink); }
