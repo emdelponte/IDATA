@@ -43,7 +43,7 @@
     "sigla": "LAPEA",
     "nome": "Laboratório de Análises e Pesquisa em Estatística Aplicada",
     "url": "https://lapea.ufv.br/",
-    "imagem": "",
+    "imagem": "/images/noticias/lapea.png",
     "imagemAlt": "",
     "descricao": ""
   },
@@ -51,7 +51,7 @@
     "sigla": "LADBio",
     "nome": "Laboratório de Agricultura Digital e Bioinformática",
     "url": "https://ladbio.ufv.br/",
-    "imagem": "",
+    "imagem": "/images/noticias/ladbio.jpg",
     "imagemAlt": "",
     "descricao": ""
   },
@@ -59,7 +59,7 @@
     "sigla": "LaBio",
     "nome": "Laboratório de Bioinformática (UFMG)",
     "url": "https://homepages.dcc.ufmg.br/~sabrinas/home.html",
-    "imagem": "",
+    "imagem": "/images/noticias/idata_wide.jpeg",
     "imagemAlt": "",
     "descricao": ""
   },
@@ -67,7 +67,7 @@
     "sigla": "LAB-GPMEEC",
     "nome": "Laboratório de Modelagem, Educação Estatística e Ciência de Dados",
     "url": "",
-    "imagem": "",
+    "imagem": "/images/noticias/idata_wide.jpeg",
     "imagemAlt": "",
     "descricao": ""
   },
@@ -75,7 +75,7 @@
     "sigla": "LabEpidemio",
     "nome": "Laboratório de Epidemiologia de Doenças de Plantas",
     "url": "",
-    "imagem": "",
+    "imagem": "/images/noticias/epidemio.png",
     "imagemAlt": "",
     "descricao": ""
   }
