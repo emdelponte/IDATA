@@ -3,7 +3,7 @@
     "sigla": "Embrapa",
     "nome": "Empresa Brasileira de Pesquisa Agropecuária",
     "url": "https://www.embrapa.br/",
-    "imagem": "",
+    "imagem": "/images/noticias/embrapa_logo.png",
     "imagemAlt": "Logo da Embrapa",
     "descricao": ""
   },
@@ -11,7 +11,7 @@
     "sigla": "IMA",
     "nome": "Instituto Mineiro de Agropecuária",
     "url": "https://www.ima.mg.gov.br/",
-    "imagem": "",
+    "imagem": "/images/noticias/ima_mg.jpeg",
     "imagemAlt": "Logo do IMA",
     "descricao": ""
   }
