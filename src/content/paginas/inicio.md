@@ -16,11 +16,16 @@ slides:
     texto: Inaugurado em 2022 no centro do campus, ao lado da Pinacoteca.
     imagem: /images/noticias/Idata1.webp
     link: /historico/
+  - rotulo: Serviços
+    titulo: Alta potência computacional
+    texto: Ampliando as possibilidades relacionadas à Inteligência Artificial (IA)
+    imagem: /images/noticias/nvidia.jpg
+    link: /servicos/
 areasTitulo: Seis áreas, uma base de dados comum
 areasTexto: Cada área tem líderes do IDATA e de departamentos associados da UFV.
 sobreTitulo: Dados de genômica, clima, solo e imagens, analisados no mesmo lugar
 sobreImagem: /images/noticias/Idata1.webp
-sobreImagem2: /images/noticias/hugo.jpg
+sobreImagem2: /images/noticias/ibge_noticia3.png
 ctaTitulo: Tem um projeto com muitos dados?
 ctaTexto: Escreva para idata@ufv.br ou ligue (31) 3612-2314. O prédio fica na Av. P.H. Rolfs, ao lado da agência do Banco do Brasil.
 ---
