@@ -78,5 +78,13 @@
     "imagem": "/images/noticias/logo_lab (1).png",
     "imagemAlt": "",
     "descricao": ""
+  },
+  {
+    "sigla": "QGSL",
+    "nome": "Quantitative Genetics and Statistical Learning Lab",
+    "url": "https://lab-qgsl-ufv.vercel.app/",
+    "imagem": "/images/noticias/cópia de qgsl_logo.png",
+    "imagemAlt": "",
+    "descricao": ""
   }
 ]
