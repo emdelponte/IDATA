@@ -2,6 +2,7 @@
 import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
 import Placeholder from '../components/Placeholder.astro';
+import site from '../data/site.json';
 import { getEntry, render } from 'astro:content';
 const p = (await getEntry('paginas', 'o-idata'))!;
 const d = p.data as any;
@@ -16,7 +17,7 @@ const { Content } = await render(p);
         <div class="quick">
           <a class="btn" href="/historico/">Histórico</a>
           <a class="btn ghost" href="/missao/">Missão e Visão</a>
-          <a class="btn ghost" href="https://idata.ufv.br/wp-content/uploads/2024/09/SEI_1296074_Resolucao_135.pdf">Regimento (PDF)</a>
+          <a class="btn ghost" href={site.regimento}>Regimento (PDF)</a>
         </div>
       </div>
       <div class="stack">
