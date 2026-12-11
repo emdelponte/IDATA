@@ -70,6 +70,13 @@
     "foto": "/images/noticias/Eder Matsuo.jpg"
   },
   {
+    "nome": "Eduardo Luís Menezes de Almeida",
+    "unidade": "Departamento de Bioquímica e Biologia Molecular",
+    "email": "eduardo.menezes@ufv.br",
+    "lattes": "https://lattes.cnpq.br/3157480507007265",
+    "foto": "/images/noticias/foto_perfil.jpg.jpeg"
+  },
+  {
     "nome": "Eduardo Seiti Gomide Mizubuti",
     "unidade": "Departamento de Fitopatologia",
     "email": "mizubuti@ufv.br",
@@ -196,6 +203,13 @@
     "foto": "/images/noticias/Maicon Nardino.jpg"
   },
   {
+    "nome": "Marcelo Depólo Polêto",
+    "unidade": "Departamento de Bioquímica e Biologia Molecular",
+    "email": "mdpoleto@ufv.br",
+    "lattes": "https://lattes.cnpq.br/7168113002462669",
+    "foto": "/images/noticias/marcelo_photo_centered2.jpg.jpeg"
+  },
+  {
     "nome": "Mario Luiz Chizzotti",
     "unidade": "Departamento de Zootecnia",
     "email": "mariochizzotti@ufv.br",
@@ -257,19 +271,5 @@
     "email": "rodolpho.neves@ufv.br",
     "lattes": "",
     "foto": "/images/noticias/Rodolpho Vilela Alves Neves.jpg"
-  },
-  {
-    "nome": "Eduardo Luís Menezes de Almeida",
-    "unidade": "Departamento de Bioquímica e Biologia Molecular",
-    "email": "eduardo.menezes@ufv.br",
-    "lattes": "https://lattes.cnpq.br/3157480507007265",
-    "foto": "/images/noticias/foto_perfil.jpg.jpeg"
-  },
-  {
-    "nome": "Marcelo Depólo Polêto",
-    "unidade": "Departamento de Bioquímica e Biologia Molecular",
-    "email": "mdpoleto@ufv.br",
-    "lattes": "https://lattes.cnpq.br/7168113002462669",
-    "foto": "/images/noticias/marcelo_photo_centered2.jpg.jpeg"
   }
 ]
