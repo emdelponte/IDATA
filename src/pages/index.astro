@@ -6,6 +6,8 @@ import { getCollection, getEntry, render } from 'astro:content';
 import areas from '../data/areas.json';
 import labs from '../data/laboratorios.json';
 import equipe from '../data/equipe.json';
+// Mesma contagem do filtro de unidades da página Pesquisadores.
+const departamentos = new Set(equipe.map((p) => p.unidade.trim())).size;
 
 const noticias = (await getCollection('noticias', ({ data }) => !data.draft))
   .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf())
@@ -70,7 +72,7 @@ const icons: Record<string, string> = {
         <div><dt>Áreas de pesquisa</dt><dd data-count={areas.length}>{areas.length}</dd></div>
         <div><dt>Pesquisadores e técnicos</dt><dd data-count={equipe.length}>{equipe.length}</dd></div>
         <div><dt>Laboratórios associados</dt><dd data-count={labs.length}>{labs.length}</dd></div>
-        <div><dt>Prédio inaugurado</dt><dd>28/06/2022</dd></div>
+        <div><dt>Departamentos participantes</dt><dd data-count={departamentos}>{departamentos}</dd></div>
       </dl>
     </div>
   </section>
