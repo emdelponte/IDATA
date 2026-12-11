@@ -1,8 +1,8 @@
 [
   {
-    "sigla": "Embrapa",
+    "sigla": "Embrapa Café",
     "nome": "Empresa Brasileira de Pesquisa Agropecuária",
-    "url": "https://www.embrapa.br/",
+    "url": "https://www.embrapa.br/web/cafe",
     "imagem": "/images/noticias/embrapa_logo.png",
     "imagemAlt": "Logo da Embrapa",
     "descricao": ""
@@ -13,6 +13,22 @@
     "url": "https://www.ima.mg.gov.br/",
     "imagem": "/images/noticias/ima_mg.png",
     "imagemAlt": "Logo do IMA",
+    "descricao": ""
+  },
+  {
+    "sigla": "Embrapa Milho e Sorgo",
+    "nome": "Empresa Brasileira de Pesquisa Agropecuária",
+    "url": "https://www.embrapa.br/web/milho-e-sorgo",
+    "imagem": "/images/noticias/embrapa_logo.png",
+    "imagemAlt": "logo da embrapa",
+    "descricao": ""
+  },
+  {
+    "sigla": "EPAMIG",
+    "nome": "Empresa de Pesquisa Agropecuária de Minas Gerais",
+    "url": "https://www.epamig.br/",
+    "imagem": "/images/noticias/epamig_logo.webp",
+    "imagemAlt": "logo epamig",
     "descricao": ""
   }
 ]
