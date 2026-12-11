@@ -2,7 +2,7 @@
   {
     "nome": "ProbBreed",
     "url": "https://cran.r-project.org/package=ProbBreed",
-    "imagem": "",
+    "imagem": "/images/noticias/probBreed.png",
     "imagemAlt": "",
     "descricao": "Pacote R para seleção de genótipos com métodos bayesianos probabilísticos."
   },
