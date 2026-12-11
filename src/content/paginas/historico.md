@@ -7,7 +7,7 @@ marcos:
     texto: O então pró-reitor de pesquisa e pós-graduação, Prof. Cosme Damião Cruz, idealiza, submete e coordena o subprojeto "Instituto Brasileiro de Análise e Prospecção de Dados e Metadados" ao edital MCT/FINEP/CT-Infra Proinfra 02/2010. O subprojeto é aprovado com valor recomendado de R$ 1.600.000,00.
   - quando: Planejamento
     titulo: Escolha do local
-    texto: Foi dado início então toda a articulação interna para que pudesse ser construído o Idata. No primeiro momento foi solicitado ao colegiado do Departamento de Biologia Geral a permissão para construção do IDATA, no campo experimental do setor de genética, mas a localização afastada e a distância da Diretoria de Tecnologia da Informação (DTI) levaram à escolha de uma área central, antes do Departamento de Física, entre a Pinacoteca e o Banco do Brasil.
+    texto: No primeiro momento foi solicitado ao colegiado do Departamento de Biologia Geral a permissão para construção do IDATA, no campo experimental do setor de genética, mas a localização afastada e a distância da Diretoria de Tecnologia da Informação (DTI) levaram à escolha de uma área central, antes do Departamento de Física, entre a Pinacoteca e o Banco do Brasil.
   - quando: 28/06/2022
     titulo: Inauguração do prédio
     texto: A edificação é inaugurada pelo reitor Demetrius David da Silva e pela vice-reitora Rejane Nascentes.
