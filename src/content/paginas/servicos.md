@@ -76,9 +76,9 @@ infraRecursos:
   - Rede InfiniBand de 200 Gb/s
 infraImagem: /images/noticias/nvidia.jpg
 parceriaTitulo: Como contratar
-parceriaTexto: Parcerias e prestação de serviços são intermediadas pelo Núcleo de Inovação Tecnológica da UFV (NIT.UFV). Ed. Arthur Bernardes, 840, 1º andar, sala 104, Campus Universitário, Viçosa-MG.
-parceriaEmail: nit.parceria@ufv.br
-parceriaLink: https://www.nit.ufv.br
+parceriaTexto: 'Para parcerias e prestação de serviços:'
+parceriaEmail: idata@ufv.br
+parceriaLink: ''
 ---
 
 O IDATA reúne mais de 30 pesquisadores de diferentes departamentos da UFV, com experiência comum em inteligência computacional e análise de dados. Essa composição permite tratar problemas complexos de forma integrada, em projetos com empresas, órgãos públicos e outras instituições de pesquisa.
