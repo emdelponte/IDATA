@@ -1,0 +1,16 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import LogoCards from '../components/LogoCards.astro';
+import softwareData from '../data/software.json';
+const software = softwareData as { nome: string; url?: string; imagem?: string; imagemAlt?: string; descricao?: string }[];
+---
+<Base title="Software">
+  <PageHero title="Software" eyebrow="Ferramentas" trail={[{ label: 'Software' }]}
+    lead="Pacotes, aplicativos e ferramentas desenvolvidos por pesquisadores do IDATA." />
+  <section class="section">
+    <div class="wrap">
+      <LogoCards itens={software} rotulo="Imagem · 16:9" />
+    </div>
+  </section>
+</Base>

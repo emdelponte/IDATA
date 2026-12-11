@@ -222,6 +222,22 @@ collections:
               - { name: imagem, label: "Logo (16:9)", widget: image, required: false }
               - { name: imagemAlt, label: Descrição do logo (acessibilidade), widget: string, required: false }
               - { name: descricao, label: Descrição curta, widget: text, required: false }
+      - name: software
+        label: Software
+        file: src/data/software.json
+        fields:
+          - name: software
+            label: Software
+            label_singular: Software
+            widget: list
+            root: true
+            summary: "{{nome}}"
+            fields:
+              - { name: nome, label: Nome, widget: string }
+              - { name: url, label: "Link (site, CRAN, GitHub…)", widget: string, required: false }
+              - { name: imagem, label: "Imagem ou logo (16:9)", widget: image, required: false }
+              - { name: imagemAlt, label: Descrição da imagem (acessibilidade), widget: string, required: false }
+              - { name: descricao, label: Descrição curta, widget: text, required: false }
       - name: areas
         label: Áreas de pesquisa
         file: src/data/areas.json
