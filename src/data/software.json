@@ -1,0 +1,16 @@
+[
+  {
+    "nome": "ProbBreed",
+    "url": "https://cran.r-project.org/package=ProbBreed",
+    "imagem": "",
+    "imagemAlt": "",
+    "descricao": "Pacote R para seleção de genótipos com métodos bayesianos probabilísticos."
+  },
+  {
+    "nome": "GenComp",
+    "url": "",
+    "imagem": "",
+    "imagemAlt": "",
+    "descricao": ""
+  }
+]

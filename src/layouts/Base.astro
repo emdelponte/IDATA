@@ -88,6 +88,7 @@ const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWit
           <li><a href="/servicos/">Serviços</a></li>
           <li><a href="/pesquisadores/">Pesquisadores</a></li>
           <li><a href="/laboratorios/">Laboratórios associados</a></li>
+          <li><a href="/software/">Software</a></li>
           <li><a href="/parceiros/">Parceiros</a></li>
           <li><a href="/noticias/">Notícias</a></li>
         </ul>
@@ -202,7 +203,7 @@ const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWit
   [data-open="true"] .bars::before { top: 0; transform: rotate(45deg); }
   [data-open="true"] .bars::after { top: 0; transform: rotate(-45deg); }
 
-  @media (max-width: 1080px) {
+  @media (max-width: 1180px) {
     .brand-sub { display: none; }
     .menu-btn { display: block; }
     .main-nav { position: absolute; left: 0; right: 0; top: 100%; background: var(--surface); border-bottom: 1px solid var(--line); box-shadow: var(--shadow); display: none; max-height: calc(100vh - 80px); overflow: auto; }
