@@ -7,7 +7,15 @@
     "imagemAlt": "Logo da Embrapa",
     "descricao": ""
   },
-    {
+  {
+    "sigla": "Embrapa Gado de Leite",
+    "nome": "Empresa Brasileira de Pesquisa Agropecuária",
+    "url": "https://www.embrapa.br/web/gado-de-leite",
+    "imagem": "/images/noticias/embrapa_logo.png",
+    "imagemAlt": "logo da embrapa",
+    "descricao": ""
+  },
+  {
     "sigla": "Embrapa Milho e Sorgo",
     "nome": "Empresa Brasileira de Pesquisa Agropecuária",
     "url": "https://www.embrapa.br/web/milho-e-sorgo",
@@ -21,6 +29,14 @@
     "url": "https://www.epamig.br/",
     "imagem": "/images/noticias/logo-epamig.png",
     "imagemAlt": "logo epamig",
+    "descricao": ""
+  },
+  {
+    "sigla": "GDM",
+    "nome": "GDM Seeds",
+    "url": "https://www.gdmseeds.com/pt/pagina-inicial/",
+    "imagem": "/images/noticias/GDM-featured-horicontal-768x504.webp",
+    "imagemAlt": "logo da gdm seeds",
     "descricao": ""
   },
   {
