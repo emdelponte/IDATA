@@ -14,6 +14,8 @@ const noticias = defineCollection({
     imageAlt: z.string().optional(),
     // Fotos extras, exibidas como galeria ao lado do texto.
     galeria: z.array(z.object({ imagem: z.string(), legenda: z.string().optional() })).default([]),
+    // Link de um vídeo do YouTube (opcional), exibido acima do texto.
+    video: z.string().optional(),
     draft: z.boolean().default(false),
   }),
 });

@@ -16,6 +16,8 @@ const fotos = [
   ...n.data.galeria.filter((g) => g.imagem).map((g) => ({ imagem: g.imagem, legenda: g.legenda ?? '' })),
 ];
 const [principal, ...extras] = fotos;
+// Aceita links youtube.com/watch?v=, youtu.be/, /shorts/, /live/ e /embed/; guarda só o código do vídeo.
+const videoId = n.data.video?.match(/(?:youtu\.be\/|[?&]v=|\/(?:embed|shorts|live)\/)([\w-]{11})/)?.[1];
 ---
 <Base title={n.data.title} description={n.data.summary}>
   <article class="post">
@@ -49,6 +51,13 @@ const [principal, ...extras] = fotos;
         {fotos.length > 1 && <p class="conta">{fotos.length} fotos · clique para ampliar</p>}
       </aside>
       <div class="texto">
+        {videoId && (
+          <div class="video">
+            <iframe src={`https://www.youtube-nocookie.com/embed/${videoId}`} title={`Vídeo: ${n.data.title}`} loading="lazy"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+          </div>
+        )}
         <div class="prose"><Content /></div>
         <a class="link-arrow back" href="/noticias/">Voltar para notícias</a>
       </div>
@@ -111,6 +120,8 @@ const [principal, ...extras] = fotos;
   .thumbs img { aspect-ratio: 4 / 3; object-fit: cover; border-radius: 8px; }
   .conta { font: 500 .74rem/1.3 var(--font-mono); color: var(--muted); }
   .prose :global(em) { color: var(--muted); }
+  .video { aspect-ratio: 16 / 9; border-radius: 12px; overflow: hidden; background: #000; }
+  .video iframe { display: block; width: 100%; height: 100%; border: 0; }
   .lightbox { max-width: min(96vw, 1200px); max-height: 94vh; padding: 0; border: 0; border-radius: 14px; background: #0c140d; color: #fff; overflow: visible; }
   .lightbox::backdrop { background: rgb(5 10 6 / .85); }
   .lightbox figure { margin: 0; display: grid; }

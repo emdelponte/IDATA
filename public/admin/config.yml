@@ -37,6 +37,7 @@ collections:
         fields:
           - { name: imagem, label: Foto, widget: image }
           - { name: legenda, label: Legenda (opcional), widget: string, required: false }
+      - { name: video, label: "Vídeo do YouTube (cole o link; opcional)", widget: string, required: false, hint: "Ex.: https://www.youtube.com/watch?v=XXXX ou https://youtu.be/XXXX" }
       - { name: draft, label: Rascunho (não publicar), widget: boolean, default: false }
       - { name: body, label: Texto, widget: markdown }
 
