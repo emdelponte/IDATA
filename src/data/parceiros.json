@@ -7,15 +7,7 @@
     "imagemAlt": "Logo da Embrapa",
     "descricao": ""
   },
-  {
-    "sigla": "IMA",
-    "nome": "Instituto Mineiro de Agropecuária",
-    "url": "https://www.ima.mg.gov.br/",
-    "imagem": "/images/noticias/ima_mg.png",
-    "imagemAlt": "Logo do IMA",
-    "descricao": ""
-  },
-  {
+    {
     "sigla": "Embrapa Milho e Sorgo",
     "nome": "Empresa Brasileira de Pesquisa Agropecuária",
     "url": "https://www.embrapa.br/web/milho-e-sorgo",
@@ -27,8 +19,16 @@
     "sigla": "EPAMIG",
     "nome": "Empresa de Pesquisa Agropecuária de Minas Gerais",
     "url": "https://www.epamig.br/",
-    "imagem": "/images/noticias/epamig_logo.webp",
+    "imagem": "/images/noticias/logo-epamig.png",
     "imagemAlt": "logo epamig",
+    "descricao": ""
+  },
+  {
+    "sigla": "IMA",
+    "nome": "Instituto Mineiro de Agropecuária",
+    "url": "https://www.ima.mg.gov.br/",
+    "imagem": "/images/noticias/ima_mg.png",
+    "imagemAlt": "Logo do IMA",
     "descricao": ""
   }
 ]
