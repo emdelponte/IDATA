@@ -94,5 +94,13 @@
     "imagem": "/images/noticias/NIAS.jpg",
     "imagemAlt": "",
     "descricao": ""
+  },
+  {
+    "sigla": "LaSIM",
+    "nome": "Laboratório de Simulações Moleculares",
+    "url": "http://lasim.dbb.ufv.br/",
+    "imagem": "/images/noticias/LaSIM-logo_branco.png",
+    "imagemAlt": "",
+    "descricao": ""
   }
 ]
