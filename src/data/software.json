@@ -82,7 +82,7 @@
   {
     "nome": "TraineR2",
     "url": "https://delponte-trainer2.share.connect.posit.cloud/",
-    "imagem": "/images/noticias/trainer2.png",
+    "imagem": "/images/noticias/trainer2logo.png",
     "imagemAlt": "",
     "descricao": "R Shiny app para treinamento de avaliadores na avaliação de severidade (%) de doenças em plantas.",
     "pesquisadores": [
