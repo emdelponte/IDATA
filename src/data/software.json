@@ -19,5 +19,12 @@
     "imagem": "/images/noticias/genes.jpeg",
     "imagemAlt": "",
     "descricao": "O programa GENES é um software destinado a análise e processamento de dados por meio de diferentes modelos biométricos. Conta com procedimentos uni e multivariados, realizando processamento com ênfase na estimação de parâmetros genéticos."
+  },
+  {
+    "nome": "Rbio",
+    "url": "https://biometria.ufv.br/infra-estrutura/",
+    "imagem": "/images/noticias/Logo-Rbio-1-768x296.png",
+    "imagemAlt": "",
+    "descricao": "Destinado a análise e processamento de dados, utilizando pra isto o software R. É um software extremamente amigável ao usuário, não sendo necessário que este saiba programar em R"
   }
 ]
