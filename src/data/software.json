@@ -54,7 +54,7 @@
     "url": "https://www.budgiegen.ufv.br/",
     "imagem": "/images/noticias/budgen.png",
     "imagemAlt": "",
-    "descricao": "App em Shiny R para predição probabilística de descendência e na resolução fenotípica automatizada de cruzamentos genéticos do periquito-australiano",
+    "descricao": "App em Shiny R para predição de descendência e na resolução fenotípica de cruzamentos genéticos do periquito-australiano",
     "pesquisadores": [
       "Leonardo Lopes Bhering"
     ]
