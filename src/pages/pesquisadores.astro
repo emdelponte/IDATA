@@ -2,6 +2,7 @@
 import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
 import equipe from '../data/equipe.json';
+import { slug } from '../lib/slug';
 const unidades = [...new Set(equipe.map((p) => p.unidade))].sort((a, b) => a.localeCompare(b, 'pt'));
 const iniciais = (n: string) => n.split(' ').filter((w) => w.length > 2).slice(0, 2).map((w) => w[0]).join('');
 ---
@@ -24,7 +25,7 @@ const iniciais = (n: string) => n.split(' ').filter((w) => w.length > 2).slice(0
       </div>
       <ul class="people">
         {equipe.map((p) => (
-          <li class="person card" data-nome={p.nome.toLowerCase()} data-unidade={p.unidade}>
+          <li class="person card" id={slug(p.nome)} data-nome={p.nome.toLowerCase()} data-unidade={p.unidade}>
             {p.foto ? <img class="avatar" src={p.foto} alt="" /> : <span class="avatar" aria-hidden="true">{iniciais(p.nome)}</span>}
             <div>
               <h3>{p.nome}</h3>
@@ -48,6 +49,8 @@ const iniciais = (n: string) => n.split(' ').filter((w) => w.length > 2).slice(0
   .people { list-style: none; margin: 0; padding: 0; display: grid; gap: 1rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); }
   .person { display: flex; gap: 1rem; align-items: center; padding: 1rem 1.1rem; box-shadow: none; transition: border-color .2s; }
   .person:hover { border-color: var(--green); }
+  .person { scroll-margin-top: 7rem; }
+  .person:target { border-color: var(--green); box-shadow: 0 0 0 3px color-mix(in srgb, var(--green) 30%, transparent); }
   .person > div { min-width: 0; }
   .avatar { flex: none; width: 62px; height: 62px; border-radius: 16px; display: grid; place-items: center; object-fit: cover; font: 700 1.15rem/1 var(--font-display); color: var(--green-ink); background: repeating-linear-gradient(135deg, var(--mint) 0 6px, var(--mint-2) 6px 7px); border: 1px dashed color-mix(in srgb, var(--green) 45%, transparent); }
   .person h3 { font-size: 1rem; }
