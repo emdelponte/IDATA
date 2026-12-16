@@ -14,12 +14,9 @@ O Instituto de Inteligência Artificial e Computacional (IDATA) da UFV está de 
 
 Com visual moderno, modo claro e escuro e boa leitura no computador e no celular, o site traz conteúdos que crescem junto com o IDATA:
 
-\- \*\*Pesquisadores:\*\* 40 pesquisadores, técnicos e servidores de 15 unidades da UFV, com busca por nome e filtro por departamento.
+- Pesquisadores: 40 pesquisadores, técnicos e servidores de 15 unidades da UFV, com busca por nome e filtro por departamento.
+- Laboratórios: os 13 laboratórios associados, cada um com link para sua página.
+- Software: pacotes, aplicativos e ferramentas desenvolvidos pela equipe, como ProbBreed, Genes, Rbio e r4pde, com filtro por autor e link direto para o perfil de quem desenvolveu.
+- Notícias: eventos, editais e conquistas do Instituto, com galerias de fotos e vídeos.
 
-\- \*\*Laboratórios:\*\* os 13 laboratórios associados, cada um com link para sua página.
-
-\- \*\*Software:\*\* pacotes, aplicativos e ferramentas desenvolvidos pela equipe, como ProbBreed, Genes, Rbio e r4pde, com filtro por autor e link direto para o perfil de quem desenvolveu.
-
-\- \*\*Notícias:\*\* eventos, editais e conquistas do Instituto, com galerias de fotos e vídeos.
-
-O site é atualizado pela própria equipe do IDATA, o que permite manter as informações sempre em dia. Visite, explore e compartilhe: idata.ufv.br.
+O site foi criado e é atualizado pela própria equipe do IDATA, o que permite manter as informações sempre em dia. Visite, explore e compartilhe: idata.ufv.br.
