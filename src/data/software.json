@@ -40,5 +40,12 @@
     "imagem": "/images/noticias/budgen.png",
     "imagemAlt": "",
     "descricao": "App em Shiny R para predição probabilística de descendência e na resolução fenotípica automatizada de cruzamentos genéticos do periquito-australiano"
+  },
+  {
+    "nome": "EphemBrazil",
+    "url": "https://ephembrazil.netlify.app/",
+    "imagem": "/images/noticias/ephembrazil.png",
+    "imagemAlt": "",
+    "descricao": "Shiny app sobre informação de distribuição e taxonomia de espécies de Ephemeroptera (Insecta) registradas no Brasil"
   }
 ]
