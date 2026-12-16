@@ -78,5 +78,15 @@
     "pesquisadores": [
       "Emerson Medeiros Del Ponte"
     ]
+  },
+  {
+    "nome": "TraineR2",
+    "url": "https://delponte-trainer2.share.connect.posit.cloud/",
+    "imagem": "/images/noticias/trainer2.png",
+    "imagemAlt": "",
+    "descricao": "R Shiny app para treinamento de avaliadores na avaliação de severidade (%) de doenças em plantas.",
+    "pesquisadores": [
+      "Emerson Medeiros Del Ponte"
+    ]
   }
 ]
