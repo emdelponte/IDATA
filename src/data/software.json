@@ -70,16 +70,6 @@
     ]
   },
   {
-    "nome": "Monitor climático - brusone do trigo",
-    "url": "https://fitopatologiaufv-brusone.share.connect.posit.cloud/",
-    "imagem": "/images/noticias/brusone3.png",
-    "imagemAlt": "",
-    "descricao": "Shiny app para previsão de risco da brusone do trigo no Cerrado do Brasil",
-    "pesquisadores": [
-      "Emerson Medeiros Del Ponte"
-    ]
-  },
-  {
     "nome": "SeverityAI",
     "url": "https://severityai.netlify.app/",
     "imagem": "/images/noticias/severityai.png",
