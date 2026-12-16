@@ -12,5 +12,12 @@
     "imagem": "/images/noticias/gencomp.png",
     "imagemAlt": "",
     "descricao": ""
+  },
+  {
+    "nome": "Genes",
+    "url": "https://drive.google.com/drive/folders/1468iejqG53RJJ_cZsRcxwFSoLXedoiJb?fbclid=IwAR06Ug_1dbghBox_LyGQk8dHAmOmvUHSi-S4460aeFKOE-7pRzciLTTK16Q",
+    "imagem": "/images/noticias/genes.jpeg",
+    "imagemAlt": "",
+    "descricao": ""
   }
 ]
