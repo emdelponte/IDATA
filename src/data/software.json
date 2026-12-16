@@ -26,5 +26,12 @@
     "imagem": "/images/noticias/Logo-Rbio-1-768x296.png",
     "imagemAlt": "",
     "descricao": "Destinado a análise e processamento de dados, utilizando pra isto o software R."
+  },
+  {
+    "nome": "r4pde",
+    "url": "https://emdelponte.github.io/r4pde/",
+    "imagem": "/images/noticias/r4pde.png",
+    "imagemAlt": "",
+    "descricao": "Pacote do R para analisar dados epidemiológicos de doenças de plantas"
   }
 ]
