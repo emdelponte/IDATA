@@ -78,5 +78,15 @@
     "pesquisadores": [
       "Emerson Medeiros Del Ponte"
     ]
+  },
+  {
+    "nome": "SeverityAI",
+    "url": "https://severityai.netlify.app/",
+    "imagem": "/images/noticias/severityai.png",
+    "imagemAlt": "",
+    "descricao": "Web app para estimativa de severidade dos sintomas de doenças de plantas em fotos de campo",
+    "pesquisadores": [
+      "Emerson Medeiros Del Ponte"
+    ]
   }
 ]
