@@ -11,28 +11,28 @@
     "url": "https://kaio-olimpio.github.io/gencomp/",
     "imagem": "/images/noticias/gencomp.png",
     "imagemAlt": "",
-    "descricao": "Desenhado para auxiliar melhoristas de plantas a lidar com competição espacial e genética em ensaios de campo."
+    "descricao": "Pacote R para auxiliar melhoristas de plantas a lidar com competição espacial e genética em ensaios de campo."
   },
   {
     "nome": "Genes",
     "url": "https://drive.google.com/drive/folders/1468iejqG53RJJ_cZsRcxwFSoLXedoiJb?fbclid=IwAR06Ug_1dbghBox_LyGQk8dHAmOmvUHSi-S4460aeFKOE-7pRzciLTTK16Q",
     "imagem": "/images/noticias/genes.jpeg",
     "imagemAlt": "",
-    "descricao": "Destinado a análise e processamento de dados por meio de diferentes modelos biométricos."
+    "descricao": "Programa computacional de análise e processamento de dados por meio de diferentes modelos biométricos."
   },
   {
     "nome": "Rbio",
     "url": "https://biometria.ufv.br/infra-estrutura/",
     "imagem": "/images/noticias/Logo-Rbio-1-768x296.png",
     "imagemAlt": "",
-    "descricao": "Destinado a análise e processamento de dados, utilizando pra isto o software R."
+    "descricao": "Programa computacional destinado a análise e processamento de dados utilizando o software R."
   },
   {
     "nome": "r4pde",
     "url": "https://emdelponte.github.io/r4pde/",
     "imagem": "/images/noticias/r4pde.png",
     "imagemAlt": "",
-    "descricao": "Pacote do R para analisar dados epidemiológicos de doenças de plantas"
+    "descricao": "Pacote R para análise de dados epidemiológicos de doenças de plantas"
   },
   {
     "nome": "BudgieGen",
