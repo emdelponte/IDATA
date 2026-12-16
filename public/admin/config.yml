@@ -238,6 +238,17 @@ collections:
               - { name: imagem, label: "Imagem ou logo (16:9)", widget: image, required: false }
               - { name: imagemAlt, label: Descrição da imagem (acessibilidade), widget: string, required: false }
               - { name: descricao, label: Descrição curta, widget: text, required: false }
+              - name: pesquisadores
+                label: Pesquisadores que desenvolveram
+                hint: Escolha na lista de Pesquisadores do IDATA. Cada nome vira um link na página Software.
+                widget: relation
+                collection: dados
+                file: equipe
+                value_field: "pessoas.*.nome"
+                search_fields: ["pessoas.*.nome"]
+                display_fields: ["pessoas.*.nome"]
+                multiple: true
+                required: false
       - name: areas
         label: Áreas de pesquisa
         file: src/data/areas.json
