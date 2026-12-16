@@ -4,13 +4,49 @@ import PageHero from '../components/PageHero.astro';
 import LogoCards from '../components/LogoCards.astro';
 import softwareData from '../data/software.json';
 const software = softwareData as { nome: string; url?: string; imagem?: string; imagemAlt?: string; descricao?: string; pesquisadores?: string[] }[];
+const autores = [...new Set(software.flatMap((s) => (s.pesquisadores ?? []).filter(Boolean)))].sort((a, b) => a.localeCompare(b, 'pt'));
 ---
 <Base title="Software">
   <PageHero title="Software" eyebrow="Ferramentas" trail={[{ label: 'Software' }]}
     lead="Pacotes, aplicativos e ferramentas desenvolvidos por pesquisadores do IDATA." />
   <section class="section">
     <div class="wrap">
+      {autores.length > 0 && (
+        <div class="filters">
+          <span class="count" aria-live="polite"><b id="sw-total">{software.length}</b> software</span>
+          <select id="filtro-autor" aria-label="Filtrar por autor">
+            <option value="">Todos os autores</option>
+            {autores.map((a) => <option value={a}>{a}</option>)}
+          </select>
+        </div>
+      )}
       <LogoCards itens={software} rotulo="Imagem · 16:9" />
+      <p class="empty" hidden>Nenhum software desse autor.</p>
     </div>
   </section>
 </Base>
+<style>
+  .filters { display: flex; flex-wrap: wrap; gap: .75rem 1rem; align-items: center; justify-content: space-between; margin-bottom: 1.5rem; }
+  .count { color: var(--muted); font-size: .9rem; font-variant-numeric: tabular-nums; }
+  select { flex: 0 1 320px; min-width: 0; padding: .75rem .9rem; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); font: inherit; }
+  select:focus { border-color: var(--green); outline: none; }
+  .empty { color: var(--muted); padding: 2rem 0; }
+</style>
+<script is:inline>
+  (function () {
+    var sel = document.getElementById('filtro-autor');
+    if (!sel) return;
+    var cards = document.querySelectorAll('.logo-card');
+    var total = document.getElementById('sw-total');
+    var empty = document.querySelector('.empty');
+    var run = function () {
+      var a = sel.value, n = 0;
+      cards.forEach(function (c) {
+        var ok = !a || (c.dataset.autores || '').split('|').indexOf(a) > -1;
+        c.hidden = !ok; if (ok) n++;
+      });
+      total.textContent = n; empty.hidden = n > 0;
+    };
+    sel.addEventListener('change', run);
+  })();
+</script>

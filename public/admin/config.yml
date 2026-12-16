@@ -239,8 +239,8 @@ collections:
               - { name: imagemAlt, label: Descrição da imagem (acessibilidade), widget: string, required: false }
               - { name: descricao, label: Descrição curta, widget: text, required: false }
               - name: pesquisadores
-                label: Pesquisadores que desenvolveram
-                hint: Escolha na lista de Pesquisadores do IDATA. Cada nome vira um link na página Software.
+                label: Autores
+                hint: Escolha na lista de Pesquisadores do IDATA. Cada nome vira um link e aparece no filtro da página Software.
                 widget: relation
                 collection: dados
                 file: equipe
