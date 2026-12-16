@@ -20,7 +20,7 @@ const autores = [...new Set(software.flatMap((s) => (s.pesquisadores ?? []).filt
           </select>
         </div>
       )}
-      <LogoCards itens={software} rotulo="Imagem · 16:9" />
+      <LogoCards itens={software} rotulo="Imagem · 16:9" colunas={4} />
       <p class="empty" hidden>Nenhum software desse autor.</p>
     </div>
   </section>
