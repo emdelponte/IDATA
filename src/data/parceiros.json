@@ -3,7 +3,7 @@
     "sigla": "Embrapa Café",
     "nome": "Empresa Brasileira de Pesquisa Agropecuária",
     "url": "https://www.embrapa.br/web/cafe",
-    "imagem": "",
+    "imagem": "/images/noticias/embrapacafe.jpeg",
     "imagemAlt": "Logo da Embrapa",
     "descricao": ""
   },
@@ -11,7 +11,7 @@
     "sigla": "Embrapa Gado de Leite",
     "nome": "Empresa Brasileira de Pesquisa Agropecuária",
     "url": "https://www.embrapa.br/web/gado-de-leite",
-    "imagem": "",
+    "imagem": "/images/noticias/embrapagado.jpeg",
     "imagemAlt": "logo da embrapa",
     "descricao": ""
   },
@@ -19,7 +19,7 @@
     "sigla": "Embrapa Milho e Sorgo",
     "nome": "Empresa Brasileira de Pesquisa Agropecuária",
     "url": "https://www.embrapa.br/web/milho-e-sorgo",
-    "imagem": "",
+    "imagem": "/images/noticias/embrapamilho.png",
     "imagemAlt": "logo da embrapa",
     "descricao": ""
   },
@@ -27,7 +27,7 @@
     "sigla": "EPAMIG",
     "nome": "Empresa de Pesquisa Agropecuária de Minas Gerais",
     "url": "https://www.epamig.br/",
-    "imagem": "",
+    "imagem": "/images/noticias/epamig.jpg",
     "imagemAlt": "logo epamig",
     "descricao": ""
   },
