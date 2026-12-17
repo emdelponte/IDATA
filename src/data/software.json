@@ -88,5 +88,13 @@
     "pesquisadores": [
       "Emerson Medeiros Del Ponte"
     ]
+  },
+  {
+    "nome": "Genomicland",
+    "url": "https://www.licae.ufv.br/genomicland/",
+    "imagem": "/images/noticias/genomicland-1.png",
+    "imagemAlt": "",
+    "descricao": "Plataforma voltada para estudos de associação e predição genômica.",
+    "pesquisadores": []
   }
 ]
