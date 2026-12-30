@@ -3,7 +3,7 @@ title: 'Um toque na tela, nenhuma folha arrancada: pesquisador do IDATA cria apl
 date: 2026-12-30
 category: Informativo
 summary: Quanto de uma folha está tomado pela doença? A resposta, chamada de severidade, é uma medida básica no estudo e no manejo de doenças de plantas.
-image: ''
+image: /images/noticias/1000226657.jpg
 imageAlt: ''
 galeria:
   - imagem: /images/noticias/d0e44e55-98b7-41f7-b05c-3f038c6e0a7e-1_all_49534.jpg
